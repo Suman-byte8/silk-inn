@@ -1,0 +1,66 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import PageTransition from '../components/PageTransition'
+import Hero from '../components/Hero'
+import GalleryGrid from '../components/GalleryGrid'
+import CTASection from '../components/CTASection'
+import { Reveal } from '../components/Motion'
+import { galleryCategories, galleryItems } from '../data/gallery'
+import { images } from '../data/images'
+import { EASE } from '../utils/motion'
+
+export default function Gallery() {
+  const [category, setCategory] = useState('All')
+  const items = category === 'All' ? galleryItems : galleryItems.filter((i) => i.category === category)
+
+  return (
+    <PageTransition title="Gallery" description="Photographs of the property, stays, dining, events, nature and experiences." image={images.gardenPool}>
+      <Hero image={images.gardenPool} size="medium" eyebrow="Gallery" title="Moments from the farm" subtitle="Light, water, gardens and good company." />
+
+      <section className="section-tight">
+        <div className="container-luxe">
+          <Reveal>
+            <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+              <div role="tablist" aria-label="Filter gallery by category" className="flex w-max gap-2 md:mx-auto">
+                {galleryCategories.map((c) => {
+                  const count = c === 'All' ? galleryItems.length : galleryItems.filter((i) => i.category === c).length
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      role="tab"
+                      aria-selected={category === c}
+                      onClick={() => setCategory(c)}
+                      className={`relative rounded-full px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-500 ${
+                        category === c ? 'text-ivory' : 'text-charcoal/65 hover:text-charcoal'
+                      }`}
+                    >
+                      {category === c && (
+                        <motion.span layoutId="gallery-filter" className="absolute inset-0 -z-10 rounded-full bg-forest" transition={{ duration: 0.6, ease: EASE }} />
+                      )}
+                      <span className="relative">
+                        {c} <span className="opacity-50">{count}</span>
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Re-keyed per category so items animate in fresh after each filter change. */}
+          <motion.div key={category} className="mt-12" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+            <GalleryGrid items={items} />
+          </motion.div>
+        </div>
+      </section>
+
+      <CTASection
+        eyebrow="See it for yourself"
+        title={['Photos only tell', 'half the story.']}
+        text="Come and spend a few days with us. The light, the food and the quiet are even better in person."
+        image={images.lodgePool}
+      />
+    </PageTransition>
+  )
+}
