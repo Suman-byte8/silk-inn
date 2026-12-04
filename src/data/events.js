@@ -6,13 +6,13 @@ export const eventTypes = [
     slug: 'weddings',
     title: 'Weddings',
     text: 'Garden ceremonies, flower-lined aisles and receptions that carry on under the stars.',
-    image: images.weddingAisle,
+    image: images.frontLightsTall,
   },
   {
     slug: 'birthdays',
     title: 'Birthdays',
     text: 'Milestone birthdays and children’s parties with space to play and food everyone loves.',
-    image: images.balloons,
+    image: images.birthdayArch,
   },
   {
     slug: 'anniversaries',
@@ -24,19 +24,19 @@ export const eventTypes = [
     slug: 'corporate',
     title: 'Corporate Events',
     text: 'Offsites, team retreats and meetings away from the city, with fresh air between sessions.',
-    image: images.conference,
+    image: images.corporateMeet,
   },
   {
     slug: 'private-parties',
     title: 'Private Parties',
     text: 'Poolside evenings, festive gatherings and parties planned around your guest list.',
-    image: images.friendsToast,
+    image: images.barUmbrellas,
   },
   {
     slug: 'family',
     title: 'Family Gatherings',
     text: 'Reunions, naming ceremonies and long family lunches at one shared table.',
-    image: images.longTable,
+    image: images.birthdayBalloons,
   },
 ]
 
@@ -61,15 +61,15 @@ export const eventVenues = [
     name: 'The Banquet Hall',
     text: 'An indoor space for dinners, conferences and celebrations in any season.',
     capacity: null,
-    image: images.eventHall,
+    image: images.banquetHall,
   },
 ]
 
 export const eventGallery = [
-  images.longTable,
-  images.weddingHands,
-  images.banquet,
-  images.tableFlowers,
-  images.friendsToast,
-  images.weddingAisle,
+  images.banquetHallWide,
+  images.birthdayBalloons,
+  images.buffet,
+  images.womensGathering,
+  images.banquetHallLong,
+  images.corporateAudience,
 ]

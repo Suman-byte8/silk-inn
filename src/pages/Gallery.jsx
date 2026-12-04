@@ -14,8 +14,8 @@ export default function Gallery() {
   const items = category === 'All' ? galleryItems : galleryItems.filter((i) => i.category === category)
 
   return (
-    <PageTransition title="Gallery" description="Photographs of the property, stays, dining, events, nature and experiences." image={images.gardenPool}>
-      <Hero image={images.gardenPool} size="medium" eyebrow="Gallery" title="Moments from the farm" subtitle="Light, water, gardens and good company." />
+    <PageTransition title="Gallery" description="Photographs of the hotel, restaurant, rooftop bar, food and events." image={images.barUmbrellas}>
+      <Hero image={images.barUmbrellas} size="medium" eyebrow="Gallery" title="Moments at Silk Inn" subtitle="Our spaces, our kitchen and the celebrations we’ve hosted." />
 
       <section className="section-tight">
         <div className="container-luxe">
@@ -59,7 +59,7 @@ export default function Gallery() {
         eyebrow="See it for yourself"
         title={['Photos only tell', 'half the story.']}
         text="Come and spend a few days with us. The light, the food and the quiet are even better in person."
-        image={images.lodgePool}
+        image={images.restaurantPartition}
       />
     </PageTransition>
   )

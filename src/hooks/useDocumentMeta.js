@@ -27,7 +27,7 @@ export function useDocumentMeta({ title, description, image } = {}) {
     setMeta('property', 'og:description', desc)
     setMeta('property', 'og:url', url)
     setMeta('property', 'og:site_name', name)
-    if (image) setMeta('property', 'og:image', imageUrl(image, 1200, 630))
+    if (image) setMeta('property', 'og:image', new URL(imageUrl(image, 1200, 630), window.location.origin).href)
     setMeta('name', 'twitter:card', 'summary_large_image')
   }, [title, description, image])
 }

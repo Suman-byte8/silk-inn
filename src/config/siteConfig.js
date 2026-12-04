@@ -18,7 +18,7 @@ export const siteConfig = {
     // Used for meta descriptions and Open Graph previews.
     description:
       'Silk Inn is a farmstay and resort retreat of garden stays, open skies, farm-to-table dining and unhurried hospitality, made for families, couples and celebrations.',
-    logo: '/logo.svg',
+    logo: '/apple-touch-icon.png',
     siteUrl: '', // TODO: production URL, e.g. 'https://www.silkinn.com' (used for Open Graph)
     // Optional hero video. Leave null to use the hero photograph.
     // Example: { src: '/media/hero.mp4', poster: '/media/hero-poster.jpg' }

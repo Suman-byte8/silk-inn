@@ -28,9 +28,7 @@ export default function Footer() {
 
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <div className="text-ivory">
-              <Logo />
-            </div>
+            <Logo imgClassName="h-20 md:h-24" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed">{brand.description}</p>
             {socialLinks.length > 0 && (
               <ul className="mt-8 flex gap-3">

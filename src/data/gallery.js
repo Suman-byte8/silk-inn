@@ -1,56 +1,93 @@
 import { images } from './images'
 
-export const galleryCategories = ['All', 'Property', 'Rooms', 'Dining', 'Events', 'Nature', 'Experiences']
-
 // `shape` controls the crop in the masonry grid: 'tall' (4:5), 'wide' (3:2) or 'square'.
 const item = (image, category, shape = 'wide') => ({ ...image, category, shape })
 
-export const galleryItems = [
-  item(images.heroPool, 'Property', 'tall'),
-  item(images.roomTimber, 'Rooms'),
-  item(images.diningTable, 'Dining', 'square'),
-  item(images.weddingAisle, 'Events', 'tall'),
-  item(images.hillsSunset, 'Nature'),
-  item(images.greenhouse, 'Experiences', 'tall'),
-  item(images.villaReflection, 'Property'),
-  item(images.roomDeck, 'Rooms', 'tall'),
-  item(images.colourfulPlates, 'Dining'),
-  item(images.barnSunset, 'Nature', 'square'),
-  item(images.friendsToast, 'Experiences'),
-  item(images.longTable, 'Events'),
-  item(images.lodgePool, 'Property', 'square'),
-  item(images.roomCurtains, 'Rooms'),
-  item(images.brunchSpread, 'Dining', 'tall'),
-  item(images.mistyForest, 'Nature'),
-  item(images.poolAerial, 'Experiences', 'square'),
-  item(images.weddingHands, 'Events', 'square'),
-  item(images.gardenPool, 'Property', 'tall'),
-  item(images.roomModern, 'Rooms', 'square'),
-  item(images.terraceDining, 'Dining'),
-  item(images.wildflowers, 'Nature', 'tall'),
-  item(images.familySunset, 'Experiences'),
-  item(images.tableFlowers, 'Events', 'tall'),
-  item(images.poolDeck, 'Property'),
-  item(images.roomClassic, 'Rooms', 'tall'),
-  item(images.platedFood, 'Dining', 'square'),
-  item(images.fieldsSunset, 'Nature'),
-  item(images.seedlings, 'Experiences', 'square'),
-  item(images.banquet, 'Events'),
-  item(images.gardenPath, 'Property', 'square'),
-  item(images.roomLounge, 'Rooms'),
-  item(images.saladBowl, 'Dining', 'tall'),
-  item(images.forestPath, 'Nature', 'square'),
-  item(images.coffee, 'Experiences'),
-  item(images.balloons, 'Events', 'square'),
-]
+// Property photographs only. Add a 'Rooms' group here once room photos are available.
+const groups = {
+  Property: [
+    item(images.heroFacade, 'Property'),
+    item(images.frontEntrance, 'Property', 'tall'),
+    item(images.receptionDesk, 'Property', 'tall'),
+    item(images.lobby, 'Property'),
+    item(images.frontLightsWide, 'Property', 'square'),
+    item(images.frontPalmLights, 'Property', 'tall'),
+    item(images.lobbyDecorated, 'Property'),
+    item(images.frontFacadeNight, 'Property', 'tall'),
+  ],
+  Restaurant: [
+    item(images.restaurantBooths, 'Restaurant'),
+    item(images.restaurantLongView, 'Restaurant', 'tall'),
+    item(images.restaurantRoundTable, 'Restaurant', 'square'),
+    item(images.restaurantPartition, 'Restaurant'),
+    item(images.restaurantHall, 'Restaurant', 'tall'),
+    item(images.restaurantCanopy, 'Restaurant', 'square'),
+    item(images.restaurantBanquette, 'Restaurant'),
+    item(images.restaurantDrapes, 'Restaurant', 'tall'),
+    item(images.restaurantWindow, 'Restaurant'),
+    item(images.restaurantDrapesWide, 'Restaurant', 'square'),
+  ],
+  'Rooftop Bar': [
+    item(images.barUmbrellas, 'Rooftop Bar', 'square'),
+    item(images.barSunset, 'Rooftop Bar'),
+    item(images.barCounter, 'Rooftop Bar'),
+    item(images.barRooftopView, 'Rooftop Bar', 'square'),
+    item(images.barGraffiti, 'Rooftop Bar'),
+    item(images.barNightTables, 'Rooftop Bar', 'square'),
+    item(images.barScreen, 'Rooftop Bar'),
+    item(images.barEntrance, 'Rooftop Bar', 'square'),
+    item(images.barLounge, 'Rooftop Bar'),
+    item(images.barNight, 'Rooftop Bar'),
+  ],
+  Food: [
+    item(images.tandooriCloseUp, 'Food', 'square'),
+    item(images.mocktail, 'Food', 'tall'),
+    item(images.momos, 'Food', 'tall'),
+    item(images.thali, 'Food', 'tall'),
+    item(images.cutlets, 'Food', 'square'),
+    item(images.dessert, 'Food', 'tall'),
+    item(images.baoBuns, 'Food', 'tall'),
+    item(images.layeredShake, 'Food', 'tall'),
+    item(images.tandooriPlatter, 'Food', 'tall'),
+    item(images.chilliChicken, 'Food', 'tall'),
+    item(images.kebabPlatter, 'Food', 'tall'),
+    item(images.foodSpread, 'Food', 'tall'),
+    item(images.stirFry, 'Food', 'tall'),
+    item(images.cocktail, 'Food', 'tall'),
+  ],
+  Events: [
+    item(images.banquetHall, 'Events'),
+    item(images.birthdayBalloons, 'Events', 'square'),
+    item(images.birthdayArch, 'Events'),
+    item(images.corporateMeet, 'Events'),
+    item(images.womensGathering, 'Events'),
+    item(images.buffet, 'Events'),
+    item(images.banquetHallWide, 'Events', 'square'),
+    item(images.groupPhoto, 'Events'),
+    item(images.conferenceSpeech, 'Events'),
+    item(images.banquetHallLong, 'Events'),
+    item(images.corporateAudience, 'Events', 'square'),
+  ],
+}
+
+export const galleryCategories = ['All', ...Object.keys(groups)]
+
+/** Categories interleaved so the "All" view mixes spaces, food and events. */
+export const galleryItems = (() => {
+  const lists = Object.values(groups)
+  const longest = Math.max(...lists.map((l) => l.length))
+  const out = []
+  for (let i = 0; i < longest; i++) for (const list of lists) if (list[i]) out.push(list[i])
+  return out
+})()
 
 /** Curated subset for the home page preview. */
 export const galleryPreview = [
-  images.heroPool,
-  images.roomTimber,
-  images.weddingAisle,
-  images.colourfulPlates,
-  images.barnSunset,
-  images.poolDeck,
-  images.friendsToast,
+  images.barUmbrellas,
+  images.mocktail,
+  images.frontEntrance,
+  images.dessert,
+  images.restaurantDrapesWide,
+  images.barLounge,
+  images.birthdayArch,
 ]

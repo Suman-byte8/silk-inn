@@ -27,9 +27,9 @@ const principles = [
 
 const spaces = [
   { title: 'Stays', text: 'Villas, cottages and suites set among the gardens.', to: '/accommodation', image: images.roomTimber },
-  { title: 'Kitchen & Dining', text: 'Seasonal, garden-led food served indoors and out.', to: '/dining', image: images.brunchSpread },
+  { title: 'Kitchen & Dining', text: 'Seasonal, garden-led food served indoors and out.', to: '/dining', image: images.restaurantBanquette },
   { title: 'Pool & Gardens', text: 'Water, shade and lawns for slow afternoons.', to: '/experiences', image: images.gardenPool },
-  { title: 'Event Spaces', text: 'Lawns, decks and halls for every kind of celebration.', to: '/events', image: images.longTable },
+  { title: 'Event Spaces', text: 'Lawns, decks and halls for every kind of celebration.', to: '/events', image: images.banquetHallLong },
 ]
 
 const special = [
@@ -49,7 +49,7 @@ const special = [
     eyebrow: 'Made personal',
     title: 'Every stay shaped around you',
     text: 'A surprise anniversary dinner, a birthday breakfast, a slow day with nothing on the calendar: tell us what matters and we’ll arrange the rest.',
-    image: images.tableFlowers,
+    image: images.birthdayArch,
   },
 ]
 
@@ -59,10 +59,10 @@ export default function About() {
     <PageTransition
       title="About Us"
       description={`The story, philosophy and setting of ${brand.name}, a farmstay retreat rooted in nature and warm hospitality.`}
-      image={images.barnSunset}
+      image={images.frontFacadeNight}
     >
       <Hero
-        image={images.barnSunset}
+        image={images.frontFacadeNight}
         eyebrow="Our Story"
         title={['A home in the countryside,', 'open to guests.']}
         subtitle="Gardens, fields and good company: the simple things, done with care."
@@ -105,7 +105,7 @@ export default function About() {
       </section>
 
       {/* Wide image */}
-      <ParallaxImage image={images.villaReflection} className="h-[60svh] min-h-[380px] md:h-[85svh]" strength={10} />
+      <ParallaxImage image={images.barRooftopView} className="h-[60svh] min-h-[380px] md:h-[85svh]" strength={10} />
 
       {/* Philosophy */}
       <section className="section bg-sand-light">

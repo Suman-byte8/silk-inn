@@ -10,7 +10,7 @@ export default function CTASection({
   eyebrow = 'Your stay awaits',
   title = ['Every stay begins', 'with a conversation.'],
   text = 'Tell us when you’d like to visit and who you’re bringing. We’ll take care of the rest.',
-  image = images.fieldsSunset,
+  image = images.barSunset,
   primary = { label: 'Make an Enquiry', to: '/enquiry' },
   showWhatsApp = true,
 }) {

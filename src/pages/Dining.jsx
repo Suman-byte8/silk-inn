@@ -17,10 +17,10 @@ export default function Dining() {
     <PageTransition
       title="Dining"
       description={`Garden-led, seasonal dining at ${dining.restaurantName}: slow breakfasts, regional flavours and private dinners at ${brand.name}.`}
-      image={images.diningTable}
+      image={images.restaurantBooths}
     >
       <Hero
-        image={images.diningTable}
+        image={images.restaurantBooths}
         eyebrow={`Dining · ${dining.restaurantName}`}
         title={['Long tables,', 'good company.']}
         subtitle="Seasonal food cooked with care, served slowly, and best shared."
@@ -56,7 +56,7 @@ export default function Dining() {
             </Reveal>
           </div>
           <div className="relative lg:col-span-6 lg:col-start-7">
-            <ImageReveal image={images.terraceDining} ratio={1.2} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[5/6] rounded-[3px]" />
+            <ImageReveal image={images.restaurantLongView} ratio={1.2} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[5/6] rounded-[3px]" />
             <Reveal
               delay={0.4}
               className="absolute -bottom-10 -left-4 hidden max-w-[16rem] bg-forest p-7 text-ivory sm:block lg:-left-16"
@@ -70,7 +70,7 @@ export default function Dining() {
 
       {/* Atmosphere */}
       <section className="relative isolate flex min-h-[75svh] items-center overflow-hidden text-ivory">
-        <ParallaxImage image={images.friendsToast} alt="" className="absolute! inset-0 -z-20" strength={9} />
+        <ParallaxImage image={images.foodSpread} alt="" className="absolute! inset-0 -z-20" strength={9} />
         <div className="absolute inset-0 -z-10 bg-forest-deep/60" aria-hidden="true" />
         <div className="container-luxe py-28 text-center">
           <Reveal className="eyebrow text-gold-light" y={14}>

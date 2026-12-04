@@ -166,7 +166,7 @@ export default function Navbar() {
           <div className="pointer-events-none absolute inset-0 -z-10 h-36 bg-gradient-to-b from-black/35 to-transparent" aria-hidden="true" />
         )}
         <div className={`container-luxe flex items-center justify-between gap-6 transition-[height] duration-500 ${solid ? 'h-[4.5rem]' : 'h-[5.5rem] md:h-24'}`}>
-          <Logo onClick={() => setOpen(false)} />
+          <Logo tone={solid ? 'dark' : 'light'} onClick={() => setOpen(false)} />
 
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-7 2xl:gap-9">

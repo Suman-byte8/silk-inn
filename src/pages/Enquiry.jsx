@@ -23,9 +23,9 @@ export default function Enquiry() {
   const stay = getAccommodation(params.get('stay') ?? '')
 
   return (
-    <PageTransition title="Booking Enquiry" description={`Send a booking or event enquiry to ${brand.name}.`} image={images.lodgePool}>
+    <PageTransition title="Booking Enquiry" description={`Send a booking or event enquiry to ${brand.name}.`} image={images.frontEntrance}>
       <Hero
-        image={images.lodgePool}
+        image={images.frontEntrance}
         size="medium"
         eyebrow="Booking & Enquiries"
         title="Plan your stay"

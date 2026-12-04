@@ -28,8 +28,8 @@ export default function Contact() {
   ].filter(Boolean)
 
   return (
-    <PageTransition title="Contact" description={`Contact ${brand.name} by phone, WhatsApp or email, find directions, or send an enquiry.`} image={images.gardenPath}>
-      <Hero image={images.gardenPath} size="medium" eyebrow="Contact" title="We’d love to hear from you" subtitle={contact.responseNote} />
+    <PageTransition title="Contact" description={`Contact ${brand.name} by phone, WhatsApp or email, find directions, or send an enquiry.`} image={images.receptionDesk}>
+      <Hero image={images.receptionDesk} size="medium" eyebrow="Contact" title="We’d love to hear from you" subtitle={contact.responseNote} />
 
       <section className="section-tight">
         <div className="container-luxe">
