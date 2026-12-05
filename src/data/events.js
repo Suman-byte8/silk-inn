@@ -40,31 +40,6 @@ export const eventTypes = [
   },
 ]
 
-/**
- * Event venues on the property.
- * TODO(client): confirm venue names and add `capacity` (e.g. 'Up to 150 guests') when known.
- */
-export const eventVenues = [
-  {
-    name: 'The Garden Lawn',
-    text: 'An open lawn edged with flowering trees for ceremonies, receptions and sundowners.',
-    capacity: null,
-    image: images.weddingAisle,
-  },
-  {
-    name: 'The Pool Deck',
-    text: 'A relaxed setting by the water for cocktail evenings and intimate parties.',
-    capacity: null,
-    image: images.poolDusk,
-  },
-  {
-    name: 'The Banquet Hall',
-    text: 'An indoor space for dinners, conferences and celebrations in any season.',
-    capacity: null,
-    image: images.banquetHall,
-  },
-]
-
 export const eventGallery = [
   images.banquetHallWide,
   images.birthdayBalloons,

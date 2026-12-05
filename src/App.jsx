@@ -9,10 +9,7 @@ import Home from './pages/Home'
 
 // Route-level code splitting: every page except Home loads on demand.
 const About = lazy(() => import('./pages/About'))
-const Accommodation = lazy(() => import('./pages/Accommodation'))
-const AccommodationDetails = lazy(() => import('./pages/AccommodationDetails'))
 const Dining = lazy(() => import('./pages/Dining'))
-const Experiences = lazy(() => import('./pages/Experiences'))
 const Events = lazy(() => import('./pages/Events'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const Contact = lazy(() => import('./pages/Contact'))
@@ -43,10 +40,7 @@ export default function App() {
             <Routes location={location}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
-              <Route path="/accommodation" element={<Accommodation />} />
-              <Route path="/accommodation/:slug" element={<AccommodationDetails />} />
               <Route path="/dining" element={<Dining />} />
-              <Route path="/experiences" element={<Experiences />} />
               <Route path="/events" element={<Events />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/contact" element={<Contact />} />

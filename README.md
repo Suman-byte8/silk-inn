@@ -18,8 +18,7 @@ npm run lint      # oxlint
 | --- | --- |
 | Business details: name, phone, WhatsApp, email, address, map, social links, enquiry delivery, dining hours, event capacity, testimonials | `src/config/siteConfig.js` |
 | All photography (temporary Unsplash images, swap for real photos) | `src/data/images.js` |
-| Accommodation catalogue (drives listing, detail pages, nav dropdown, enquiry dropdown) | `src/data/accommodations.js` |
-| Experiences / dining / events / gallery content | `src/data/*.js` |
+| Dining / events / gallery content | `src/data/*.js` |
 | Navigation menus | `src/data/navigation.js` |
 | Colours, fonts, buttons, form styles | `src/index.css` (`@theme` tokens) |
 
@@ -39,7 +38,7 @@ Put files in `public/images/` and change an entry in `src/data/images.js` from `
 
 ## Routes
 
-`/`, `/about`, `/accommodation`, `/accommodation/:slug`, `/dining`, `/experiences`, `/events`, `/gallery`, `/contact`, `/enquiry` (accepts `?stay=<slug>`), `/privacy`, and a 404 page.
+`/`, `/about`, `/dining`, `/events`, `/gallery`, `/contact`, `/enquiry`, `/privacy`, and a 404 page.
 
 ## Deployment
 

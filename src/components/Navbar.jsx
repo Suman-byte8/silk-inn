@@ -1,51 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { ArrowUpRight, Mail, Phone } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import Logo from './Logo'
-import Img from './Img'
 import { WhatsAppIcon } from './SocialIcons'
 import { mainNav } from '../data/navigation'
-import { accommodations } from '../data/accommodations'
 import { siteConfig } from '../config/siteConfig'
 import { mailtoHref, telHref, whatsappHref } from '../utils/contact'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { EASE } from '../utils/motion'
-
-function AccommodationDropdown() {
-  return (
-    <div className="pointer-events-none invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-5 opacity-0 transition-all duration-500 ease-luxe group-hover/dd:pointer-events-auto group-hover/dd:visible group-hover/dd:opacity-100 group-focus-within/dd:pointer-events-auto group-focus-within/dd:visible group-focus-within/dd:opacity-100">
-      <div className="grid w-[34rem] grid-cols-[1fr_11rem] overflow-hidden rounded-[3px] bg-ivory text-charcoal shadow-[0_30px_80px_-30px_rgba(15,41,33,0.45)]">
-        <ul className="p-3">
-          {accommodations.map((a) => (
-            <li key={a.slug}>
-              <Link
-                to={`/accommodation/${a.slug}`}
-                className="group/item flex items-center justify-between rounded-[2px] px-4 py-3 transition-colors duration-300 hover:bg-sand-light"
-              >
-                <span>
-                  <span className="block font-serif text-xl leading-tight">{a.name}</span>
-                  <span className="text-xs text-stone">
-                    {a.category} · {a.capacity.label}
-                  </span>
-                </span>
-                <ArrowUpRight size={16} strokeWidth={1.5} className="text-gold-deep opacity-0 transition-opacity group-hover/item:opacity-100" />
-              </Link>
-            </li>
-          ))}
-          <li className="mt-1 border-t border-charcoal/10 px-4 pt-3 pb-1">
-            <Link to="/accommodation" className="link-arrow text-forest">
-              View all stays
-            </Link>
-          </li>
-        </ul>
-        <div className="relative">
-          <Img image={accommodations[0].hero} alt="" sizes="176px" maxWidth={480} className="absolute inset-0 h-full w-full object-cover" />
-        </div>
-      </div>
-    </div>
-  )
-}
 
 function MobileMenu({ onClose }) {
   const { contact } = siteConfig
@@ -171,7 +134,7 @@ export default function Navbar() {
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-7 2xl:gap-9">
               {mainNav.map((item) => (
-                <li key={item.to} className={item.dropdown ? 'group/dd relative' : undefined}>
+                <li key={item.to}>
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
@@ -181,7 +144,6 @@ export default function Navbar() {
                   >
                     {item.label}
                   </NavLink>
-                  {item.dropdown === 'accommodation' && <AccommodationDropdown />}
                 </li>
               ))}
             </ul>

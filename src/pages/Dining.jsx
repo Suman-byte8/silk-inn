@@ -9,7 +9,7 @@ import Img from '../components/Img'
 import { ImageReveal, ParallaxImage, Reveal, RevealLines, Stagger, StaggerItem } from '../components/Motion'
 import { siteConfig } from '../config/siteConfig'
 import { images } from '../data/images'
-import { cuisinePillars, diningExperiences, foodGallery } from '../data/dining'
+import { cuisinePillars, foodGallery } from '../data/dining'
 
 export default function Dining() {
   const { dining, brand } = siteConfig
@@ -110,40 +110,22 @@ export default function Dining() {
         </div>
       </section>
 
-      {/* Hours + special experiences */}
+      {/* Opening hours */}
       <section className="section bg-sand-light">
-        <div className="container-luxe grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Reveal className="rounded-[3px] border border-charcoal/10 bg-ivory p-8 md:p-10">
-              <Clock size={24} strokeWidth={1.2} className="text-gold-deep" aria-hidden="true" />
-              <h2 className="mt-6 font-serif text-4xl">Opening hours</h2>
-              <dl className="mt-8">
-                {dining.hours.map((h) => (
-                  <div key={h.label} className="flex items-baseline justify-between gap-4 border-b border-dashed border-charcoal/15 py-4">
-                    <dt className="font-serif text-xl">{h.label}</dt>
-                    <dd className="text-sm text-stone">{h.time}</dd>
-                  </div>
-                ))}
-              </dl>
-              {dining.hoursNote && <p className="mt-6 text-sm text-stone">{dining.hoursNote}</p>}
-            </Reveal>
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            <SectionHeading eyebrow="Special dining" title="Moments worth dressing up for" size="sm" />
-            <Stagger className="mt-12 space-y-8" stagger={0.12}>
-              {diningExperiences.map((d) => (
-                <StaggerItem key={d.title} className="group grid grid-cols-[7rem_1fr] items-center gap-6 border-b border-charcoal/10 pb-8 sm:grid-cols-[10rem_1fr]">
-                  <div className="aspect-square overflow-hidden rounded-[3px]">
-                    <Img image={d.image} ratio={1} sizes="160px" maxWidth={480} className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-2xl md:text-3xl">{d.title}</h3>
-                    <p className="mt-2 text-stone">{d.text}</p>
-                  </div>
-                </StaggerItem>
+        <div className="container-luxe">
+          <Reveal className="mx-auto max-w-xl rounded-[3px] border border-charcoal/10 bg-ivory p-8 md:p-10">
+            <Clock size={24} strokeWidth={1.2} className="text-gold-deep" aria-hidden="true" />
+            <h2 className="mt-6 font-serif text-4xl">Opening hours</h2>
+            <dl className="mt-8">
+              {dining.hours.map((h) => (
+                <div key={h.label} className="flex items-baseline justify-between gap-4 border-b border-dashed border-charcoal/15 py-4">
+                  <dt className="font-serif text-xl">{h.label}</dt>
+                  <dd className="text-sm text-stone">{h.time}</dd>
+                </div>
               ))}
-            </Stagger>
-          </div>
+            </dl>
+            {dining.hoursNote && <p className="mt-6 text-sm text-stone">{dining.hoursNote}</p>}
+          </Reveal>
         </div>
       </section>
 

@@ -3,20 +3,19 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CircleAlert, CircleCheck, LoaderCircle, Mail, Minus, Phone, Plus, Send } from 'lucide-react'
 import { WhatsAppIcon } from './SocialIcons'
 import { siteConfig } from '../config/siteConfig'
-import { accommodations } from '../data/accommodations'
 import { addDaysISO, availableChannels, submitEnquiry, todayISO, validateEnquiry } from '../utils/enquiry'
 import { telHref } from '../utils/contact'
 import { EASE } from '../utils/motion'
 
 /**
  * Variants
- *  - full:    dedicated enquiry page (adults/children, accommodation preference)
+ *  - full:    dedicated enquiry page (adults/children)
  *  - contact: contact page (enquiry type, dates, guest count)
  *  - compact: room / event / dining pages (category preset via `defaults`)
  */
 const VARIANTS = {
   full: {
-    fields: ['name', 'phone', 'email', 'category', 'checkIn', 'checkOut', 'adults', 'children', 'accommodation', 'message'],
+    fields: ['name', 'phone', 'email', 'category', 'checkIn', 'checkOut', 'adults', 'children', 'message'],
     required: ['name', 'phone', 'email', 'category', 'adults'],
     labels: { checkIn: 'Arrival Date', checkOut: 'Departure Date', message: 'Special Requests' },
   },
@@ -40,7 +39,6 @@ const BASE_LABELS = {
   guests: 'Number of Guests',
   adults: 'Adults',
   children: 'Children',
-  accommodation: 'Accommodation Preference',
 }
 
 // Stay enquiries need dates; other enquiry types may leave them open.
@@ -99,7 +97,6 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
     guests: '',
     adults: 2,
     children: 0,
-    accommodation: defaults.accommodation ?? '',
     message: '',
   }
 
@@ -116,11 +113,10 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
     return req
   }
 
-  // Values sent with the enquiry: rendered fields plus presets (category, accommodation) that may be hidden.
+  // Values sent with the enquiry: rendered fields plus the category preset, which may be hidden.
   const visibleValues = (v) => ({
     ...Object.fromEntries(config.fields.map((f) => [f, v[f]])),
     category: v.category,
-    accommodation: v.accommodation,
   })
 
   // Errors are derived from current values once the guest has tried to submit.
@@ -278,7 +274,7 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
           </div>
         )}
         {has('category') && (
-          <div className={has('accommodation') ? '' : 'sm:col-span-2'}>
+          <div className="sm:col-span-2">
             {renderLabel('category')}
             <select {...fieldProps('category')}>
               <option value="" disabled>
@@ -291,20 +287,6 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
               ))}
             </select>
             {renderError('category')}
-          </div>
-        )}
-        {has('accommodation') && (
-          <div>
-            {renderLabel('accommodation')}
-            <select {...fieldProps('accommodation')}>
-              <option value="">No preference</option>
-              {accommodations.map((a) => (
-                <option key={a.slug} value={a.name}>
-                  {a.name}
-                </option>
-              ))}
-            </select>
-            {renderError('accommodation')}
           </div>
         )}
         {has('checkIn') && (

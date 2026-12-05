@@ -96,7 +96,6 @@ export function buildEnquiryMessage(values) {
     add('Guests', values.guests)
   }
 
-  add('Accommodation', values.accommodation)
   add('Message', values.message)
   return lines.join('\n')
 }

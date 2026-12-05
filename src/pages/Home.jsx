@@ -1,12 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Leaf, Sprout, Sun } from 'lucide-react'
+import { Leaf, Sprout, Sun } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import Hero from '../components/Hero'
 import ButtonLink from '../components/Button'
 import SectionHeading from '../components/SectionHeading'
-import AccommodationCard from '../components/AccommodationCard'
 import Lightbox from '../components/Lightbox'
 import Testimonials from '../components/Testimonials'
 import MapSection from '../components/MapSection'
@@ -15,11 +12,8 @@ import Img from '../components/Img'
 import { ImageReveal, ParallaxImage, Reveal, Stagger, StaggerItem } from '../components/Motion'
 import { siteConfig } from '../config/siteConfig'
 import { images } from '../data/images'
-import { accommodations } from '../data/accommodations'
-import { featuredExperiences } from '../data/experiences'
 import { eventTypes } from '../data/events'
 import { galleryPreview } from '../data/gallery'
-import { EASE } from '../utils/motion'
 
 const pillars = [
   { icon: Leaf, title: 'Rooted in nature', text: 'Gardens, fields and open skies set the pace of every day.' },
@@ -79,135 +73,10 @@ function Welcome() {
   )
 }
 
-function StaysPreview() {
-  return (
-    <section className="section bg-sand-light">
-      <div className="container-luxe">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Accommodation"
-            title="Places to rest, made for lingering"
-            intro="Villas, cottages and suites, each with its own character and all with the garden at the door."
-          />
-          <Reveal>
-            <Link to="/accommodation" className="link-arrow shrink-0 text-forest">
-              View all stays <ArrowRight size={14} strokeWidth={1.6} aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </div>
-
-        <Stagger className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" stagger={0.14}>
-          {accommodations.slice(0, 3).map((stay) => (
-            <StaggerItem key={stay.slug}>
-              <AccommodationCard stay={stay} />
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
-    </section>
-  )
-}
-
-/** Hover-driven list: titles on one side, a cross-fading image on the other. Swipeable cards on mobile. */
-function ExperiencesShowcase() {
-  const [active, setActive] = useState(0)
-  const current = featuredExperiences[active]
-
-  return (
-    <section className="section relative overflow-hidden bg-forest text-ivory">
-      <div className="container-luxe">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Experiences" title="Days you’ll want to keep" tone="light" />
-          <Reveal>
-            <Link to="/experiences" className="link-arrow shrink-0 text-gold-light">
-              All experiences <ArrowRight size={14} strokeWidth={1.6} aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </div>
-
-        {/* Desktop */}
-        <div className="mt-16 hidden gap-16 lg:grid lg:grid-cols-12">
-          <ul className="lg:col-span-5">
-            {featuredExperiences.map((exp, i) => (
-              <li key={exp.slug} className="border-b border-ivory/10 first:border-t">
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                  aria-pressed={active === i}
-                  className="group flex w-full items-baseline gap-6 py-6 text-left"
-                >
-                  <span className={`font-sans text-xs tracking-[0.2em] transition-colors duration-500 ${active === i ? 'text-gold-light' : 'text-ivory/40'}`}>
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span
-                    className={`font-serif text-[2.6rem] leading-none transition-all duration-700 ease-luxe ${
-                      active === i ? 'translate-x-2 text-ivory' : 'text-ivory/45 group-hover:text-ivory/75'
-                    }`}
-                  >
-                    {exp.title}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          <div className="relative lg:col-span-7">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[3px]">
-              <AnimatePresence initial={false}>
-                <motion.div
-                  key={current.slug}
-                  className="absolute inset-0"
-                  initial={{ opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 1.1, ease: EASE }}
-                >
-                  <Img image={current.image} sizes="55vw" ratio={0.75} className="h-full w-full object-cover" />
-                </motion.div>
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.slug}
-                  className="absolute inset-x-0 bottom-0 p-10"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.6, ease: EASE }}
-                >
-                  <p className="eyebrow text-gold-light">{current.kicker}</p>
-                  <p className="mt-3 max-w-md text-lg leading-relaxed text-ivory/90">{current.description}</p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile / tablet */}
-        <div className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10 lg:hidden">
-          {featuredExperiences.map((exp) => (
-            <article key={exp.slug} className="relative aspect-[3/4] w-[78%] shrink-0 snap-start overflow-hidden rounded-[3px] sm:w-[45%]">
-              <Img image={exp.image} sizes="(min-width: 640px) 45vw, 78vw" ratio={1.33} maxWidth={1080} className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="eyebrow text-gold-light">{exp.kicker}</p>
-                <h3 className="mt-2 font-serif text-3xl">{exp.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ivory/80">{exp.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function DiningPreview() {
   const { dining } = siteConfig
   return (
-    <section className="section overflow-hidden">
+    <section className="section overflow-hidden bg-sand-light">
       <div className="container-luxe grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="order-2 lg:order-1 lg:col-span-5">
           <SectionHeading
@@ -347,16 +216,14 @@ export default function Home() {
         subtitle="Garden villas, farm-to-table food and open skies: a retreat for families, couples and celebrations, far from the rush."
         scrollIndicator
       >
-        <ButtonLink to="/accommodation" variant="light" arrow>
-          Discover Our Stay
+        <ButtonLink to="/about" variant="light" arrow>
+          Discover Silk Inn
         </ButtonLink>
         <ButtonLink to="/enquiry" variant="glass">
           Plan Your Visit
         </ButtonLink>
       </Hero>
       <Welcome />
-      <StaysPreview />
-      <ExperiencesShowcase />
       <DiningPreview />
       <EventsBand />
       <GalleryPreview />
