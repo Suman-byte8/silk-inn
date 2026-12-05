@@ -1,4 +1,3 @@
-import { Users } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import Hero from '../components/Hero'
 import SectionHeading from '../components/SectionHeading'
@@ -6,10 +5,10 @@ import ButtonLink from '../components/Button'
 import EnquiryForm from '../components/EnquiryForm'
 import GalleryGrid from '../components/GalleryGrid'
 import Img from '../components/Img'
-import { ImageReveal, Reveal, Stagger, StaggerItem } from '../components/Motion'
+import { Reveal, Stagger, StaggerItem } from '../components/Motion'
 import { siteConfig } from '../config/siteConfig'
 import { images } from '../data/images'
-import { eventGallery, eventTypes, eventVenues } from '../data/events'
+import { eventGallery, eventTypes } from '../data/events'
 
 // Bento layout spans for the six event types (desktop).
 const spans = ['lg:col-span-7 lg:row-span-2', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-4', 'lg:col-span-4', 'lg:col-span-4']
@@ -60,39 +59,6 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Venues */}
-      <section className="section bg-sand-light">
-        <div className="container-luxe">
-          <SectionHeading eyebrow="Venues" title="Spaces for every kind of gathering" align="center" />
-          <div className="mt-20 space-y-20 md:space-y-28">
-            {eventVenues.map((v, i) => (
-              <div key={v.name} className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
-                <ImageReveal
-                  image={v.image}
-                  ratio={0.66}
-                  from={i % 2 ? 'right' : 'left'}
-                  sizes="(min-width: 768px) 58vw, 100vw"
-                  className={`aspect-[3/2] rounded-[3px] md:col-span-7 ${i % 2 ? 'md:order-2 md:col-start-6' : ''}`}
-                />
-                <div className={`md:col-span-4 ${i % 2 ? 'md:order-1 md:col-start-1' : 'md:col-start-9'}`}>
-                  <Reveal className="font-serif text-6xl italic leading-none text-gold">{String(i + 1).padStart(2, '0')}</Reveal>
-                  <Reveal delay={0.08}>
-                    <h3 className="display-sm mt-5">{v.name}</h3>
-                  </Reveal>
-                  <Reveal delay={0.14}>
-                    <p className="mt-4 leading-relaxed text-stone">{v.text}</p>
-                  </Reveal>
-                  <Reveal delay={0.2} className="mt-6 flex items-center gap-3 text-sm text-charcoal/80">
-                    <Users size={16} strokeWidth={1.4} className="text-gold-deep" aria-hidden="true" />
-                    {v.capacity ?? events.capacityNote}
-                  </Reveal>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Packages (only with confirmed details) */}
       {events.packages.length > 0 && (
         <section className="section">
@@ -119,7 +85,7 @@ export default function Events() {
       )}
 
       {/* Gallery */}
-      <section className="section">
+      <section className="section bg-sand-light">
         <div className="container-luxe">
           <SectionHeading eyebrow="Event gallery" title="Celebrations, captured" />
           <div className="mt-14">

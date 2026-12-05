@@ -5,7 +5,7 @@ import Hero from '../components/Hero'
 import SectionHeading from '../components/SectionHeading'
 import CTASection from '../components/CTASection'
 import Img from '../components/Img'
-import { ImageReveal, ParallaxImage, Reveal, RevealLines, Stagger, StaggerItem } from '../components/Motion'
+import { ParallaxImage, Reveal, RevealLines, Stagger, StaggerItem } from '../components/Motion'
 import { siteConfig } from '../config/siteConfig'
 import { images } from '../data/images'
 
@@ -26,31 +26,10 @@ const principles = [
 ]
 
 const spaces = [
-  { title: 'Stays', text: 'Villas, cottages and suites set among the gardens.', to: '/accommodation', image: images.roomTimber },
+  { title: 'Stays', text: 'Villas, cottages and suites set among the gardens.', to: '/enquiry', image: images.roomTimber },
   { title: 'Kitchen & Dining', text: 'Seasonal, garden-led food served indoors and out.', to: '/dining', image: images.restaurantBanquette },
-  { title: 'Pool & Gardens', text: 'Water, shade and lawns for slow afternoons.', to: '/experiences', image: images.gardenPool },
+  { title: 'Pool & Gardens', text: 'Water, shade and lawns for slow afternoons.', to: '/gallery', image: images.gardenPool },
   { title: 'Event Spaces', text: 'Lawns, decks and halls for every kind of celebration.', to: '/events', image: images.banquetHallLong },
-]
-
-const special = [
-  {
-    eyebrow: 'Farm life, up close',
-    title: 'Where breakfast begins in the garden',
-    text: 'Guests are welcome in the kitchen garden: pick herbs, see what is in season and meet the people who grow it. Children especially love it.',
-    image: images.greenhouse,
-  },
-  {
-    eyebrow: 'Space to breathe',
-    title: 'Room to wander, and nowhere you need to be',
-    text: 'Paths through the trees, quiet corners by the water and lawns that stretch out under open skies. Here the best plan is often no plan.',
-    image: images.wildflowers,
-  },
-  {
-    eyebrow: 'Made personal',
-    title: 'Every stay shaped around you',
-    text: 'A surprise anniversary dinner, a birthday breakfast, a slow day with nothing on the calendar: tell us what matters and we’ll arrange the rest.',
-    image: images.birthdayArch,
-  },
 ]
 
 export default function About() {
@@ -59,10 +38,10 @@ export default function About() {
     <PageTransition
       title="About Us"
       description={`The story, philosophy and setting of ${brand.name}, a farmstay retreat rooted in nature and warm hospitality.`}
-      image={images.frontFacadeNight}
+      image={images.barLounge}
     >
       <Hero
-        image={images.frontFacadeNight}
+        image={images.barLounge}
         eyebrow="Our Story"
         title={['A home in the countryside,', 'open to guests.']}
         subtitle="Gardens, fields and good company: the simple things, done with care."
@@ -163,63 +142,12 @@ export default function About() {
         </div>
       </section>
 
-      {/* Nature & surroundings */}
-      <section className="relative isolate flex min-h-[80svh] items-end overflow-hidden text-ivory">
-        <ParallaxImage image={images.mistyForest} alt="" className="absolute! inset-0 -z-20" strength={9} />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep/85 via-forest-deep/30 to-transparent" aria-hidden="true" />
-        <div className="container-luxe grid gap-10 pb-20 pt-40 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Reveal className="eyebrow text-gold-light" y={14}>
-              Nature & Surroundings
-            </Reveal>
-            <RevealLines as="h2" inView lines={['Mist in the morning,', 'stars at night.']} className="display-lg mt-6" />
-          </div>
-          <Reveal delay={0.2} className="self-end lg:col-span-4 lg:col-start-9">
-            <p className="lead text-ivory/85">
-              The landscape is the real luxury here. Woodland, fields and big skies surround the property, with the light changing
-              all day from soft gold to deep green.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* What makes us special */}
-      <section className="section overflow-hidden">
-        <div className="container-luxe">
-          <SectionHeading eyebrow="What makes us special" title="The small things, done with care" />
-          <div className="mt-20 space-y-24 md:space-y-32">
-            {special.map((item, i) => (
-              <div key={item.title} className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
-                <ImageReveal
-                  image={item.image}
-                  ratio={0.8}
-                  from={i % 2 ? 'right' : 'left'}
-                  sizes="(min-width: 768px) 55vw, 100vw"
-                  className={`aspect-[5/4] rounded-[3px] md:col-span-7 ${i % 2 ? 'md:order-2 md:col-start-6' : ''}`}
-                />
-                <div className={`md:col-span-4 ${i % 2 ? 'md:order-1 md:col-start-1' : 'md:col-start-9'}`}>
-                  <Reveal className="eyebrow text-gold-deep" y={14}>
-                    {item.eyebrow}
-                  </Reveal>
-                  <Reveal delay={0.08}>
-                    <h3 className="display-sm mt-5">{item.title}</h3>
-                  </Reveal>
-                  <Reveal delay={0.16}>
-                    <p className="mt-5 leading-relaxed text-stone">{item.text}</p>
-                  </Reveal>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <CTASection
         eyebrow="Come and stay"
         title={['Find the stay', 'that suits you.']}
         text="Villas with private pools, garden cottages and family suites, all with the garden at the door."
-        image={images.poolDeck}
-        primary={{ label: 'Explore Accommodation', to: '/accommodation' }}
+        image={images.frontFestive}
+        primary={{ label: 'Make an Enquiry', to: '/enquiry' }}
       />
     </PageTransition>
   )

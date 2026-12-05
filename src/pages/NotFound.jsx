@@ -17,8 +17,8 @@ export default function NotFound() {
         <ButtonLink to="/" variant="light" arrow>
           Return Home
         </ButtonLink>
-        <ButtonLink to="/accommodation" variant="glass">
-          View Stays
+        <ButtonLink to="/enquiry" variant="glass">
+          Make an Enquiry
         </ButtonLink>
       </Hero>
     </PageTransition>

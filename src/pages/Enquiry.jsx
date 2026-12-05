@@ -1,4 +1,3 @@
-import { useSearchParams } from 'react-router-dom'
 import { Mail, Phone } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import Hero from '../components/Hero'
@@ -8,7 +7,6 @@ import { Reveal } from '../components/Motion'
 import { WhatsAppIcon } from '../components/SocialIcons'
 import { siteConfig } from '../config/siteConfig'
 import { images } from '../data/images'
-import { getAccommodation } from '../data/accommodations'
 import { mailtoHref, telHref, whatsappHref } from '../utils/contact'
 
 const steps = [
@@ -19,8 +17,6 @@ const steps = [
 
 export default function Enquiry() {
   const { contact, brand } = siteConfig
-  const [params] = useSearchParams()
-  const stay = getAccommodation(params.get('stay') ?? '')
 
   return (
     <PageTransition title="Booking Enquiry" description={`Send a booking or event enquiry to ${brand.name}.`} image={images.frontEntrance}>
@@ -37,7 +33,7 @@ export default function Enquiry() {
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[3px]">
-                <Img image={stay?.hero ?? images.roomTimber} ratio={0.75} sizes="(min-width: 1024px) 30vw, 100vw" maxWidth={1080} className="h-full w-full object-cover" />
+                <Img image={images.roomTimber} ratio={0.75} sizes="(min-width: 1024px) 30vw, 100vw" maxWidth={1080} className="h-full w-full object-cover" />
               </Reveal>
 
               <Reveal delay={0.1}>
@@ -87,11 +83,7 @@ export default function Enquiry() {
           <Reveal delay={0.1} className="rounded-[3px] bg-sand-light p-6 sm:p-10 lg:col-span-7 lg:col-start-6 lg:p-14">
             <h2 className="display-sm">Your enquiry</h2>
             <p className="mt-3 mb-10 text-stone">All fields marked * are required.</p>
-            <EnquiryForm
-              key={stay?.slug ?? 'general'}
-              variant="full"
-              defaults={stay ? { category: 'Stay Booking', accommodation: stay.name } : {}}
-            />
+            <EnquiryForm variant="full" />
           </Reveal>
         </div>
       </section>

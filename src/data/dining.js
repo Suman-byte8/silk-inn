@@ -1,7 +1,7 @@
 import { images } from './images'
 
 /**
- * Dining content. TODO(client): confirm cuisine styles and dining experiences.
+ * Dining content. TODO(client): confirm cuisine styles.
  * Opening hours live in siteConfig.dining so they are easy to update.
  */
 export const cuisinePillars = [
@@ -19,24 +19,6 @@ export const cuisinePillars = [
     title: 'Slow breakfasts',
     text: 'Unhurried mornings with fresh bread, fruit, eggs any way and good coffee, on the terrace or your veranda.',
     image: images.brunchSpread,
-  },
-]
-
-export const diningExperiences = [
-  {
-    title: 'Poolside Dinners',
-    text: 'A private table by the water, lit by lanterns, with a menu planned around you.',
-    image: images.poolDusk,
-  },
-  {
-    title: 'Garden Breakfasts',
-    text: 'Breakfast laid out under the trees, best with nowhere to be afterwards.',
-    image: images.coffee,
-  },
-  {
-    title: 'Celebration Tables',
-    text: 'Birthdays, anniversaries and family reunions around one long, beautifully dressed table.',
-    image: images.restaurantDrapesWide,
   },
 ]
 
