@@ -19,32 +19,32 @@ export const siteConfig = {
     description:
       'Silk Inn is a farmstay and resort retreat of garden stays, open skies, farm-to-table dining and unhurried hospitality, made for families, couples and celebrations.',
     logo: '/apple-touch-icon.png',
-    siteUrl: '', // TODO: production URL, e.g. 'https://www.silkinn.com' (used for Open Graph)
+    siteUrl: 'https://hotelsilkinn.com', // used for Open Graph
     // Optional hero video. Leave null to use the hero photograph.
     // Example: { src: '/media/hero.mp4', poster: '/media/hero-poster.jpg' }
     heroVideo: null,
   },
 
   contact: {
-    phone: '+91 00000 00000', // TODO: display format
-    whatsapp: '910000000000', // TODO: digits only, including country code (no +, spaces or dashes)
-    email: 'hello@silkinn.example', // TODO
+    phone: '093320 08620', // display format; a leading 0 is dialled as +91
+    whatsapp: '919101258406', // digits only, including country code (no +, spaces or dashes)
+    email: 'info@hotelsilkinn.com',
     responseNote: 'Our reservations team replies to every enquiry personally.',
   },
 
   address: {
-    line1: 'Property address line', // TODO
-    line2: '', // TODO: optional (area / landmark)
-    city: 'City', // TODO
-    state: 'State', // TODO
-    postalCode: '000000', // TODO
-    country: 'India', // TODO: confirm
+    line1: 'Sunny Park',
+    line2: 'Shimultala',
+    city: 'Malda',
+    state: 'West Bengal',
+    postalCode: '732101',
+    country: 'India',
   },
 
   location: {
     // Either set coordinates or a mapQuery (or both). Used for the embedded map
     // and the "Get Directions" link.
-    coordinates: null, // TODO: e.g. { lat: 26.7271, lng: 88.3953 }
+    coordinates: { lat: 25.00473179458169, lng: 88.12922597525304 },
     mapQuery: '', // TODO: e.g. 'Silk Inn, City, State'
     googleMapsUrl: '', // TODO: share link of the Google Maps listing (preferred for directions)
     // Verified nearby places only, e.g.
@@ -54,9 +54,9 @@ export const siteConfig = {
 
   // Leave a network empty ('') to hide it everywhere on the site.
   social: {
-    instagram: '', // TODO
-    facebook: '', // TODO
-    youtube: '', // TODO
+    instagram: 'https://www.instagram.com/hotel.silkinn',
+    facebook: 'https://www.facebook.com/hotelsilkinn',
+    youtube: '',
   },
 
   enquiry: {
@@ -100,10 +100,11 @@ export const siteConfig = {
   },
 
   reviews: {
+    // Hidden by choice for now: leave both empty to keep the reviews section off the site.
     // Real guest reviews only. The testimonial section stays hidden while empty.
     // { quote: '…', name: 'Guest name', detail: 'Stayed in the Pool Villa', source: 'Google' }
     testimonials: [],
-    googleReviewsUrl: '', // TODO: link to the Google reviews page
+    googleReviewsUrl: '', // link to the Google reviews page (shows a reviews link when set)
   },
 
   legal: {
