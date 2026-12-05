@@ -84,7 +84,7 @@ export default function MapSection({
           ) : (
             // Shown until a map location is configured in siteConfig.location.
             <div className="relative flex min-h-[26rem] items-end overflow-hidden rounded-[3px] text-ivory sm:aspect-[4/3] sm:min-h-0 lg:aspect-auto lg:h-full lg:min-h-[520px]">
-              <Img image={images.hillsSunset} sizes="(min-width: 1024px) 55vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+              <Img image={images.frontLightsWide} sizes="(min-width: 1024px) 55vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/30 to-transparent" />
               <div className="relative p-8 md:p-12">
                 <p className="eyebrow text-gold-light">Directions</p>

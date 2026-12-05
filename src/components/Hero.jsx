@@ -15,6 +15,7 @@ const heights = {
  */
 export default function Hero({
   image,
+  imagePosition,
   video,
   eyebrow,
   title,
@@ -53,7 +54,7 @@ export default function Hero({
               aria-hidden="true"
             />
           ) : (
-            <Img image={image} priority sizes="100vw" className="h-full w-full object-cover" />
+            <Img image={image} priority sizes="100vw" className="h-full w-full object-cover" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
           )}
         </motion.div>
       </motion.div>

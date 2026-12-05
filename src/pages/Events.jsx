@@ -20,10 +20,10 @@ export default function Events() {
     <PageTransition
       title="Events & Celebrations"
       description={`Weddings, birthdays, anniversaries, corporate retreats and private parties at ${brand.name}.`}
-      image={images.weddingAisle}
+      image={images.frontLightsWide}
     >
       <Hero
-        image={images.weddingAisle}
+        image={images.frontLightsWide}
         eyebrow="Events & Celebrations"
         title={['Moments that', 'become memories.']}
         subtitle="Garden weddings, milestone birthdays, family reunions and retreats, hosted with warmth and care."

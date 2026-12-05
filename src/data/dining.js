@@ -8,12 +8,12 @@ export const cuisinePillars = [
   {
     title: 'From the garden',
     text: 'Herbs, greens and seasonal vegetables picked close to the kitchen, cooked simply so the flavours lead.',
-    image: images.harvest,
+    image: images.kebabPlatter,
   },
   {
     title: 'Regional flavours',
     text: 'Home-style recipes from the region alongside familiar favourites, cooked fresh and served generously.',
-    image: images.platedFood,
+    image: images.tandooriPlatter,
   },
   {
     title: 'Slow breakfasts',
@@ -36,17 +36,17 @@ export const diningExperiences = [
   {
     title: 'Celebration Tables',
     text: 'Birthdays, anniversaries and family reunions around one long, beautifully dressed table.',
-    image: images.tableFlowers,
+    image: images.restaurantDrapesWide,
   },
 ]
 
 export const foodGallery = [
-  images.diningTable,
-  images.colourfulPlates,
-  images.saladBar,
-  images.chefPrep,
-  images.saladBowl,
-  images.terraceDining,
-  images.produce,
-  images.brunchSpread,
+  images.tandooriCloseUp,
+  images.mocktail,
+  images.momos,
+  images.cutlets,
+  images.baoBuns,
+  images.dessert,
+  images.chilliChicken,
+  images.layeredShake,
 ]

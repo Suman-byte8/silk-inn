@@ -31,7 +31,7 @@ export const experiences = [
     title: 'Outdoor Dining',
     kicker: 'Under open skies',
     description: 'Long tables, festoon lights and food shared the way it should be: slowly, and with good company.',
-    image: images.friendsToast,
+    image: images.barRooftopView,
   },
   {
     slug: 'family',
@@ -59,7 +59,7 @@ export const experiences = [
     title: 'Outdoor Evenings',
     kicker: 'After the sun sets',
     description: 'Cool evenings outdoors, stories under the stars and the quiet you only find far from the city.',
-    image: images.tentView,
+    image: images.barNightTables,
   },
 ]
 

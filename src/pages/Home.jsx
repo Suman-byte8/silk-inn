@@ -32,9 +32,9 @@ function Welcome() {
     <section className="section overflow-hidden">
       <div className="container-luxe grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="relative lg:col-span-6">
-          <ImageReveal image={images.lodgePool} sizes="(min-width: 1024px) 45vw, 100vw" ratio={1.2} className="aspect-[5/6] rounded-[3px]" />
+          <ImageReveal image={images.frontLightsTall} sizes="(min-width: 1024px) 45vw, 100vw" ratio={1.2} className="aspect-[5/6] rounded-[3px]" />
           <Reveal delay={0.4} className="absolute -bottom-10 -right-2 hidden w-[42%] border-[10px] border-ivory sm:block lg:-right-12">
-            <Img image={images.gardenPath} sizes="20vw" ratio={1.25} maxWidth={768} className="aspect-[4/5] w-full object-cover" />
+            <Img image={images.receptionDesk} sizes="20vw" ratio={1.25} maxWidth={768} className="aspect-[4/5] w-full object-cover" />
           </Reveal>
         </div>
 
@@ -240,9 +240,9 @@ function DiningPreview() {
         </div>
 
         <div className="order-1 grid grid-cols-12 gap-4 lg:order-2 lg:col-span-7 lg:col-start-6 md:gap-5">
-          <ImageReveal image={images.diningTable} sizes="(min-width: 1024px) 34vw, 60vw" ratio={1.3} className="col-span-7 row-span-2 aspect-[3/4] rounded-[3px]" />
-          <ImageReveal image={images.colourfulPlates} sizes="(min-width: 1024px) 22vw, 40vw" ratio={1} from="right" className="col-span-5 aspect-square self-end rounded-[3px]" />
-          <ImageReveal image={images.chefPrep} sizes="(min-width: 1024px) 22vw, 40vw" ratio={1} from="right" className="col-span-5 aspect-square rounded-[3px]" />
+          <ImageReveal image={images.restaurantHall} sizes="(min-width: 1024px) 34vw, 60vw" ratio={1.3} className="col-span-7 row-span-2 aspect-[3/4] rounded-[3px]" />
+          <ImageReveal image={images.tandooriCloseUp} sizes="(min-width: 1024px) 22vw, 40vw" ratio={1} from="right" className="col-span-5 aspect-square self-end rounded-[3px]" />
+          <ImageReveal image={images.cutlets} sizes="(min-width: 1024px) 22vw, 40vw" ratio={1} from="right" className="col-span-5 aspect-square rounded-[3px]" />
         </div>
       </div>
     </section>
@@ -252,7 +252,7 @@ function DiningPreview() {
 function EventsBand() {
   return (
     <section className="relative isolate overflow-hidden bg-forest-deep text-ivory">
-      <ParallaxImage image={images.weddingAisle} alt="" className="absolute! inset-0 -z-20" strength={9} />
+      <ParallaxImage image={images.birthdayBalloons} alt="" className="absolute! inset-0 -z-20" strength={9} />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/90 via-forest-deep/60 to-forest-deep/10" aria-hidden="true" />
       <div className="container-luxe section grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
@@ -336,10 +336,11 @@ function GalleryPreview() {
 export default function Home() {
   const { brand } = siteConfig
   return (
-    <PageTransition description={brand.description} image={images.heroPool}>
+    <PageTransition description={brand.description} image={images.heroFacade}>
       <Hero
         size="full"
-        image={images.heroPool}
+        image={images.heroFacade}
+        imagePosition="72% center"
         video={brand.heroVideo}
         eyebrow={brand.tagline}
         title={['Slow days,', 'rooted in nature.']}
