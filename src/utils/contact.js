@@ -1,6 +1,6 @@
 import { siteConfig } from '../config/siteConfig'
 
-const { contact, address, location, social, reviews, brand } = siteConfig
+const { contact, address, location, social, brand } = siteConfig
 
 export const digitsOnly = (value = '') => String(value).replace(/\D/g, '')
 
@@ -11,7 +11,13 @@ export const hasPhone = Boolean(digitsOnly(contact.phone))
 export const hasWhatsApp = Boolean(digitsOnly(contact.whatsapp))
 export const hasEmail = Boolean(contact.email)
 
-export const telHref = hasPhone ? `tel:+${digitsOnly(contact.phone)}` : null
+/** International dialling digits: a leading trunk 0 (e.g. 093320 08620) becomes the India code 91. */
+const dialDigits = (value) => {
+  const d = digitsOnly(value)
+  return d.startsWith('0') ? `91${d.replace(/^0+/, '')}` : d
+}
+
+export const telHref = hasPhone ? `tel:+${dialDigits(contact.phone)}` : null
 
 export function whatsappHref(message = '') {
   if (!hasWhatsApp) return null
@@ -62,7 +68,6 @@ export function getMissingConfig() {
   if (/^property address line$/i.test(address.line1) || /^0+$/.test(address.postalCode)) missing.push('Property address')
   if (!mapTarget) missing.push('Map location (coordinates or mapQuery)')
   if (!socialLinks.length) missing.push('Social media links')
-  if (!reviews.testimonials.length) missing.push('Guest testimonials (section hidden)')
   if (!brand.siteUrl) missing.push('Production site URL')
   return missing
 }
