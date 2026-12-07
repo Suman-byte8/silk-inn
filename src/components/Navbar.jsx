@@ -152,7 +152,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               to="/enquiry"
-              className={`btn hidden min-h-[2.85rem] px-5 sm:inline-flex ${solid ? 'btn-primary' : 'btn-glass'}`}
+              className="btn btn-primary hidden min-h-[2.85rem] px-5 sm:inline-flex"
             >
               Enquire Now
             </Link>
