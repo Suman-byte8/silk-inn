@@ -14,22 +14,23 @@ export default function Footer() {
   const { brand, contact } = siteConfig
 
   return (
-    <footer className="relative bg-forest-deep text-ivory/75">
+    <footer className="relative bg-espresso text-ivory/75">
       <div className="container-luxe">
         <div className="flex flex-col items-start justify-between gap-8 border-b border-ivory/10 py-16 md:flex-row md:items-end md:py-20">
           <h2 className="display-md max-w-xl text-ivory">
-            Stay a little longer.
-            <span className="block italic text-gold-light">We’ll keep the light on.</span>
+            Planning a trip to Malda?
+            <span className="block italic text-gold-light">We’ll keep a room ready.</span>
           </h2>
           <ButtonLink to="/enquiry" variant="gold" arrow>
-            Plan Your Stay
+            Book Your Stay
           </ButtonLink>
         </div>
 
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Logo imgClassName="h-20 md:h-24" />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed">{brand.description}</p>
+            <p className="eyebrow mt-6 text-gold-light">Estd. {brand.established}</p>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed">{brand.blurb}</p>
             {socialLinks.length > 0 && (
               <ul className="mt-8 flex gap-3">
                 {socialLinks.map(({ name, url }) => {
@@ -41,7 +42,7 @@ export default function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={name}
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-forest-deep"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-espresso"
                       >
                         <Icon size={17} />
                       </a>

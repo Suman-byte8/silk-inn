@@ -1,6 +1,7 @@
 export const mainNav = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
+  { label: 'Rooms', to: '/rooms' },
   { label: 'Dining', to: '/dining' },
   { label: 'Events', to: '/events' },
   { label: 'Gallery', to: '/gallery' },
@@ -11,8 +12,9 @@ export const footerNav = [
   {
     title: 'Stay',
     links: [
-      { label: 'Dining', to: '/dining' },
-      { label: 'Events & Weddings', to: '/events' },
+      { label: 'Rooms & Suites', to: '/rooms' },
+      { label: 'Restaurant & Rooftop Bar', to: '/dining' },
+      { label: 'Banquets & Events', to: '/events' },
       { label: 'Gallery', to: '/gallery' },
     ],
   },

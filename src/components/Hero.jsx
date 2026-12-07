@@ -4,7 +4,7 @@ import { RevealLines } from './Motion'
 import { EASE } from '../utils/motion'
 
 const heights = {
-  full: 'h-[100svh] min-h-[600px]',
+  full: 'min-h-[100svh]',
   tall: 'h-[82svh] min-h-[560px] md:h-[88svh]',
   medium: 'h-[64svh] min-h-[480px] md:h-[70svh]',
 }
@@ -34,7 +34,7 @@ export default function Hero({
   const centered = align === 'center'
 
   return (
-    <section className={`relative isolate overflow-hidden bg-forest-deep text-ivory ${heights[size]}`}>
+    <section className={`relative isolate flex flex-col overflow-hidden bg-espresso text-ivory ${heights[size]}`}>
       <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y }}>
         <motion.div
           className="h-full w-full"
@@ -59,15 +59,15 @@ export default function Hero({
         </motion.div>
       </motion.div>
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/15 to-black/70" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/20 to-black/75" aria-hidden="true" />
       <div
-        className={`absolute inset-0 -z-10 ${centered ? 'bg-black/20' : 'bg-gradient-to-r from-black/50 via-black/15 to-transparent'}`}
+        className={`absolute inset-0 -z-10 ${centered ? 'bg-black/20' : 'bg-gradient-to-r from-black/60 via-black/25 to-transparent'}`}
         aria-hidden="true"
       />
 
       <motion.div
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-        className={`container-luxe flex h-full flex-col pb-16 md:pb-24 ${centered ? 'items-center justify-center text-center' : 'justify-end'}`}
+        className={`container-luxe flex flex-1 flex-col pb-16 pt-32 md:pb-24 md:pt-40 ${centered ? 'items-center justify-center text-center' : 'justify-end'}`}
       >
         {eyebrow && (
           <motion.p
@@ -85,7 +85,7 @@ export default function Hero({
           as="h1"
           lines={lines}
           delay={0.45}
-          className={`${size === 'full' ? 'display-xl' : 'display-lg'} mt-6 max-w-5xl ${centered ? 'mx-auto' : ''}`}
+          className={`${size === 'full' ? 'display-hero max-w-6xl' : 'display-lg max-w-5xl'} mt-6 ${centered ? 'mx-auto' : ''}`}
         />
 
         {subtitle && (

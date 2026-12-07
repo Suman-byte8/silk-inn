@@ -11,6 +11,7 @@ const aspect = { tall: 'aspect-[4/5]', wide: 'aspect-[3/2]', square: 'aspect-squ
 /**
  * Masonry gallery with a built-in lightbox.
  * Items may carry `shape` ('tall' | 'wide' | 'square'); otherwise shapes cycle.
+ * The hover label shows `caption` when given, else `category`.
  */
 export default function GalleryGrid({ items, columns = 'columns-1 xs:columns-2 lg:columns-3', gap = 'gap-4 md:gap-5' }) {
   const [active, setActive] = useState(null)
@@ -41,7 +42,11 @@ export default function GalleryGrid({ items, columns = 'columns-1 xs:columns-2 l
                 className="h-full w-full object-cover transition-transform duration-[1600ms] ease-luxe group-hover:scale-[1.06]"
               />
               <span className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/55 via-transparent to-transparent p-5 text-left text-ivory opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <span className="eyebrow text-[0.6rem]">{item.category ?? 'View'}</span>
+                {item.caption ? (
+                  <span className="pr-4 text-sm leading-snug">{item.caption}</span>
+                ) : (
+                  <span className="eyebrow text-[0.6rem]">{item.category ?? 'View'}</span>
+                )}
                 <Expand size={18} strokeWidth={1.4} aria-hidden="true" />
               </span>
             </motion.button>

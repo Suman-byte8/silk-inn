@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Leaf, Sprout, Sun } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { AirVent, ArrowRight, Coffee, ConciergeBell, HeartHandshake, MapPin, SquareParking, UtensilsCrossed, Wifi } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import Hero from '../components/Hero'
 import ButtonLink from '../components/Button'
 import SectionHeading from '../components/SectionHeading'
 import Lightbox from '../components/Lightbox'
-import Testimonials from '../components/Testimonials'
+import ReviewsStrip from '../components/ReviewsStrip'
 import MapSection from '../components/MapSection'
 import CTASection from '../components/CTASection'
 import Img from '../components/Img'
@@ -16,9 +17,29 @@ import { eventTypes } from '../data/events'
 import { galleryPreview } from '../data/gallery'
 
 const pillars = [
-  { icon: Leaf, title: 'Rooted in nature', text: 'Gardens, fields and open skies set the pace of every day.' },
-  { icon: Sprout, title: 'Farm to table', text: 'Seasonal food, much of it grown a short walk from the kitchen.' },
-  { icon: Sun, title: 'Unhurried hospitality', text: 'Warm, personal care from a team that knows your name.' },
+  {
+    icon: MapPin,
+    title: 'Central location',
+    text: 'In Sunny Park, a short walk from Ghorapir Bazar, with Malda Airport and Malda Town station close by.',
+  },
+  {
+    icon: UtensilsCrossed,
+    title: 'Food people come back for',
+    text: 'Indian and Chinese favourites in the restaurant, and drinks with a view at the rooftop bar.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Warm, personal service',
+    text: 'A 24-hour front desk and a team guests praise again and again in their reviews.',
+  },
+]
+
+const roomAmenities = [
+  { icon: Coffee, label: 'Free breakfast' },
+  { icon: Wifi, label: 'Free Wi-Fi' },
+  { icon: AirVent, label: 'Air conditioning' },
+  { icon: SquareParking, label: 'Parking' },
+  { icon: ConciergeBell, label: 'Room service' },
 ]
 
 function Welcome() {
@@ -37,15 +58,14 @@ function Welcome() {
             eyebrow={`Welcome to ${siteConfig.brand.name}`}
             title={
               <>
-                A slower rhythm, <em className="text-olive">close to the land.</em>
+                A comfortable stay, <em className="text-accent-ink">right in town.</em>
               </>
             }
           />
           <Reveal delay={0.15}>
             <p className="lead mt-7 text-stone">
-              Set among gardens, orchards and open fields, {siteConfig.brand.name} is a farmstay retreat where days are measured in
-              long breakfasts, lazy swims and golden evenings. Come for the quiet, stay for the food, and leave feeling a little more
-              like yourself.
+              {siteConfig.brand.name} sits in Sunny Park, in the centre of Malda town. Guests come for spacious, clean rooms, return
+              for the food, and remember the warm, attentive staff.
             </p>
           </Reveal>
           <Reveal delay={0.25} className="mt-10">
@@ -73,31 +93,63 @@ function Welcome() {
   )
 }
 
+function RoomsTeaser() {
+  return (
+    <section className="section bg-sand-light">
+      <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-5">
+          <SectionHeading
+            eyebrow="Rooms & Suites"
+            title="Spacious, clean and modern"
+            intro="Air-conditioned rooms and suites, some with balconies and some with a kitchen."
+          />
+          <Reveal delay={0.2} className="mt-10">
+            <Link to="/rooms" className="link-arrow text-accent-ink">
+              Explore Rooms <ArrowRight size={14} strokeWidth={1.6} aria-hidden="true" />
+            </Link>
+          </Reveal>
+        </div>
+        <Stagger as="ul" className="grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-charcoal/10 bg-charcoal/10 sm:grid-cols-3 lg:col-span-7 lg:col-start-6" stagger={0.07}>
+          {roomAmenities.map(({ icon: Icon, label }) => (
+            <StaggerItem as="li" key={label} className="flex flex-col gap-4 bg-ivory p-6 md:p-8">
+              <Icon size={22} strokeWidth={1.3} className="text-gold-deep" aria-hidden="true" />
+              <span className="font-serif text-xl leading-tight">{label}</span>
+            </StaggerItem>
+          ))}
+          <StaggerItem as="li" className="flex flex-col justify-end bg-accent p-6 text-charcoal md:p-8">
+            <span className="text-sm text-charcoal/80">…plus a 24-hour front desk and laundry service.</span>
+          </StaggerItem>
+        </Stagger>
+      </div>
+    </section>
+  )
+}
+
 function DiningPreview() {
   const { dining } = siteConfig
   return (
-    <section className="section overflow-hidden bg-sand-light">
+    <section className="section overflow-hidden">
       <div className="container-luxe grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="order-2 lg:order-1 lg:col-span-5">
           <SectionHeading
-            eyebrow={`Dining · ${dining.restaurantName}`}
+            eyebrow="Restaurant & Rooftop Bar"
             title={
               <>
-                Food that tastes of <em className="text-olive">where it grew.</em>
+                Food that brings <em className="text-accent-ink">guests back.</em>
               </>
             }
           />
           <Reveal delay={0.15}>
             <p className="lead mt-7 text-stone">
-              Our kitchen follows the garden and the seasons: fresh herbs, just-picked vegetables and home-style regional recipes,
-              served on the terrace, by the pool or under the stars.
+              {dining.restaurantName} on the ground floor serves Indian and Chinese favourites all day, from butter chicken and
+              paneer tikka to momos. Upstairs, the rooftop bar serves drinks with a view over the town.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
             <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-charcoal/10 pt-6 text-sm text-stone">
-              <li>Garden-fresh produce</li>
-              <li>Regional home-style cooking</li>
-              <li>Slow, generous breakfasts</li>
+              <li>Indian &amp; Chinese favourites</li>
+              <li>Free breakfast buffet for guests</li>
+              <li>Rooftop bar &amp; lounge</li>
               <li>Private dining on request</li>
             </ul>
           </Reveal>
@@ -111,7 +163,7 @@ function DiningPreview() {
         <div className="order-1 grid grid-cols-12 gap-4 lg:order-2 lg:col-span-7 lg:col-start-6 md:gap-5">
           <ImageReveal image={images.restaurantHall} sizes="(min-width: 1024px) 34vw, 60vw" ratio={1.3} className="col-span-7 row-span-2 aspect-[3/4] rounded-[3px]" />
           <ImageReveal image={images.tandooriCloseUp} sizes="(min-width: 1024px) 22vw, 40vw" ratio={1} from="right" className="col-span-5 aspect-square self-end rounded-[3px]" />
-          <ImageReveal image={images.cutlets} sizes="(min-width: 1024px) 22vw, 40vw" ratio={1} from="right" className="col-span-5 aspect-square rounded-[3px]" />
+          <ImageReveal image={images.barUmbrellas} sizes="(min-width: 1024px) 22vw, 40vw" ratio={1} from="right" className="col-span-5 aspect-square rounded-[3px]" />
         </div>
       </div>
     </section>
@@ -120,16 +172,16 @@ function DiningPreview() {
 
 function EventsBand() {
   return (
-    <section className="relative isolate overflow-hidden bg-forest-deep text-ivory">
-      <ParallaxImage image={images.birthdayBalloons} alt="" className="absolute! inset-0 -z-20" strength={9} />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep/90 via-forest-deep/60 to-forest-deep/10" aria-hidden="true" />
+    <section className="relative isolate overflow-hidden bg-espresso text-ivory">
+      <ParallaxImage image={images.birthdayBalloons} className="absolute! inset-0 -z-20" strength={9} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-espresso/90 via-espresso/60 to-espresso/10" aria-hidden="true" />
       <div className="container-luxe section grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <SectionHeading
             eyebrow="Events & Celebrations"
-            title="Gather everyone you love, somewhere beautiful"
+            title="Banquets and celebrations, handled with care"
             tone="light"
-            intro="From garden weddings to milestone birthdays and quiet corporate retreats, our team plans every detail around you."
+            intro="Our banquet hall hosts weddings, birthdays, corporate meets and family functions, with our team taking care of the details."
           />
           <Stagger as="ul" className="mt-10 flex flex-wrap gap-x-3 gap-y-3" stagger={0.06}>
             {eventTypes.map((e) => (
@@ -169,7 +221,7 @@ function GalleryPreview() {
           eyebrow="Gallery"
           title="A glimpse of life here"
           align="center"
-          intro="Sunlight on the water, tables set for friends, mornings in the garden."
+          intro="Lit-up evenings, tables set for friends and nights on the rooftop."
         />
         <Stagger className="mt-16 grid auto-rows-[9.5rem] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[13rem] md:gap-5 lg:auto-rows-[15rem] lg:grid-cols-4" stagger={0.07}>
           {galleryPreview.map((img, i) => (
@@ -186,7 +238,7 @@ function GalleryPreview() {
                   maxWidth={i === 0 ? 1920 : 1080}
                   className="h-full w-full object-cover transition-transform duration-[1600ms] ease-luxe group-hover:scale-[1.06]"
                 />
-                <span className="absolute inset-0 bg-forest-deep/0 transition-colors duration-500 group-hover:bg-forest-deep/15" />
+                <span className="absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/15" />
               </button>
             </StaggerItem>
           ))}
@@ -211,23 +263,24 @@ export default function Home() {
         image={images.heroFacade}
         imagePosition="72% center"
         video={brand.heroVideo}
-        eyebrow={brand.tagline}
-        title={['Slow days,', 'rooted in nature.']}
-        subtitle="Garden villas, farm-to-table food and open skies: a retreat for families, couples and celebrations, far from the rush."
+        eyebrow={`Hotel Silk Inn · Malda · Estd. ${brand.established}`}
+        title={['Stay, dine and celebrate', 'in the heart of Malda.']}
+        subtitle="Rooms and suites, an all-day restaurant, a rooftop bar and a banquet hall in Sunny Park."
         scrollIndicator
       >
-        <ButtonLink to="/about" variant="light" arrow>
-          Discover Silk Inn
+        <ButtonLink to="/enquiry" variant="light" arrow>
+          Book Your Stay
         </ButtonLink>
-        <ButtonLink to="/enquiry" variant="glass">
-          Plan Your Visit
+        <ButtonLink to="/rooms" variant="glass">
+          Explore Rooms
         </ButtonLink>
       </Hero>
       <Welcome />
+      <RoomsTeaser />
       <DiningPreview />
       <EventsBand />
       <GalleryPreview />
-      <Testimonials />
+      <ReviewsStrip />
       <MapSection />
       <CTASection />
     </PageTransition>

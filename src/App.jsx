@@ -9,6 +9,7 @@ import Home from './pages/Home'
 
 // Route-level code splitting: every page except Home loads on demand.
 const About = lazy(() => import('./pages/About'))
+const Rooms = lazy(() => import('./pages/Rooms'))
 const Dining = lazy(() => import('./pages/Dining'))
 const Events = lazy(() => import('./pages/Events'))
 const Gallery = lazy(() => import('./pages/Gallery'))
@@ -18,7 +19,7 @@ const Privacy = lazy(() => import('./pages/Privacy'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function PageFallback() {
-  return <div className="min-h-[100svh] bg-forest-deep" aria-hidden="true" />
+  return <div className="min-h-[100svh] bg-espresso" aria-hidden="true" />
 }
 
 export default function App() {
@@ -29,7 +30,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-[2px] focus:bg-ivory focus:px-4 focus:py-3 focus:text-sm focus:text-forest"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-[2px] focus:bg-ivory focus:px-4 focus:py-3 focus:text-sm focus:text-accent-ink"
       >
         Skip to content
       </a>
@@ -40,6 +41,7 @@ export default function App() {
             <Routes location={location}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/rooms" element={<Rooms />} />
               <Route path="/dining" element={<Dining />} />
               <Route path="/events" element={<Events />} />
               <Route path="/gallery" element={<Gallery />} />

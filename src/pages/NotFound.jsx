@@ -5,9 +5,9 @@ import { images } from '../data/images'
 
 export default function NotFound() {
   return (
-    <PageTransition title="Page not found" image={images.forestPath}>
+    <PageTransition title="Page not found | Hotel Silk Inn, Malda" description="This page could not be found on the Hotel Silk Inn, Malda website." image={images.frontPalmNight}>
       <Hero
-        image={images.forestPath}
+        image={images.frontPalmNight}
         size="full"
         align="center"
         eyebrow="404"

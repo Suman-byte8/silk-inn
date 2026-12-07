@@ -22,7 +22,7 @@ export default function FloatingWhatsApp() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp"
-          className="group fixed bottom-5 right-5 z-30 flex h-14 items-center gap-3 rounded-full bg-forest pl-4 pr-4 text-ivory shadow-[0_18px_40px_-14px_rgba(15,41,33,0.6)] transition-colors duration-500 hover:bg-forest-deep md:bottom-8 md:right-8"
+          className="group fixed bottom-5 right-5 z-30 flex h-14 items-center gap-3 rounded-full bg-accent pl-4 pr-4 text-charcoal shadow-[0_18px_40px_-14px_rgba(43,27,16,0.6)] transition-colors duration-500 hover:bg-accent-deep md:bottom-8 md:right-8"
           initial={{ opacity: 0, y: 20, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.9 }}

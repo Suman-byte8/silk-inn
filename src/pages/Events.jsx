@@ -1,3 +1,4 @@
+import { BedDouble, Building2, ChefHat, Users } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import Hero from '../components/Hero'
 import SectionHeading from '../components/SectionHeading'
@@ -8,24 +9,32 @@ import Img from '../components/Img'
 import { Reveal, Stagger, StaggerItem } from '../components/Motion'
 import { siteConfig } from '../config/siteConfig'
 import { images } from '../data/images'
-import { eventGallery, eventTypes } from '../data/events'
+import { eventGallery, eventTypes, festivalSpecials } from '../data/events'
 
 // Bento layout spans for the six event types (desktop).
 const spans = ['lg:col-span-7 lg:row-span-2', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-4', 'lg:col-span-4', 'lg:col-span-4']
+
+const venueFacts = [
+  { icon: Building2, title: 'Banquet hall', text: 'An indoor hall with chandeliers and dressed round tables.' },
+  { icon: ChefHat, title: 'In-house catering', text: 'Menus from our own kitchen, with buffets for larger groups.' },
+  { icon: BedDouble, title: 'Rooms for guests', text: 'Rooms and suites upstairs for your outstation guests.' },
+  // TODO-SILKINN: banquet hall capacity and number of halls (siteConfig.events.capacityNote).
+  { icon: Users, title: 'Guest numbers', text: siteConfig.events.capacityNote },
+]
 
 export default function Events() {
   const { events, brand } = siteConfig
   return (
     <PageTransition
-      title="Events & Celebrations"
-      description={`Weddings, birthdays, anniversaries, corporate retreats and private parties at ${brand.name}.`}
+      title="Banquet Hall & Event Venue in Malda | Hotel Silk Inn"
+      description={`Weddings, birthdays, anniversaries, corporate meets and family functions in the banquet hall at ${brand.name}, Sunny Park, Malda.`}
       image={images.frontLightsWide}
     >
       <Hero
         image={images.frontLightsWide}
-        eyebrow="Events & Celebrations"
-        title={['Moments that', 'become memories.']}
-        subtitle="Garden weddings, milestone birthdays, family reunions and retreats, hosted with warmth and care."
+        eyebrow="Banquets & Celebrations"
+        title={['Banquets & celebrations', 'at Hotel Silk Inn.']}
+        subtitle="Weddings, birthdays, corporate meets and family functions, hosted in our banquet hall with in-house catering."
       >
         <ButtonLink href="#event-enquiry" variant="light" arrow>
           Plan Your Event
@@ -38,7 +47,7 @@ export default function Events() {
           <SectionHeading
             eyebrow="Celebrate with us"
             title="Every occasion, thoughtfully hosted"
-            intro="Intimate or grand, our team plans the details with you, from décor and menus to stays for your guests."
+            intro="Intimate or grand, our team plans the details with you, from décor and menus to rooms for your outstation guests."
           />
           <Stagger className="mt-16 grid auto-rows-[minmax(16rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-12 md:gap-5" stagger={0.08}>
             {eventTypes.map((e, i) => (
@@ -56,6 +65,29 @@ export default function Events() {
               </StaggerItem>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      {/* Venue facts + festival specials */}
+      <section className="section bg-sand-light">
+        <div className="container-luxe">
+          <SectionHeading eyebrow="The venue" title="Everything for your event, in one place" align="center" />
+          <Stagger className="mt-16 grid gap-px overflow-hidden rounded-[3px] border border-charcoal/10 bg-charcoal/10 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
+            {venueFacts.map(({ icon: Icon, title, text }) => (
+              <StaggerItem key={title} className="bg-ivory p-8">
+                <Icon size={24} strokeWidth={1.3} className="text-gold-deep" aria-hidden="true" />
+                <h3 className="mt-6 font-serif text-2xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone">{text}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <Reveal className="mx-auto mt-14 max-w-2xl text-center">
+            <p className="eyebrow text-gold-deep">Festival specials</p>
+            <p className="mt-4 font-serif text-2xl leading-snug md:text-3xl">
+              We celebrate the festivals with you, with specials for {festivalSpecials.slice(0, -1).join(', ')} and{' '}
+              {festivalSpecials.at(-1)}.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -85,23 +117,23 @@ export default function Events() {
       )}
 
       {/* Gallery */}
-      <section className="section bg-sand-light">
+      <section className="section">
         <div className="container-luxe">
           <SectionHeading eyebrow="Event gallery" title="Celebrations, captured" />
           <div className="mt-14">
-            <GalleryGrid items={eventGallery.map((img) => ({ ...img, category: 'Events' }))} columns="columns-2 lg:columns-3" gap="gap-3 md:gap-5" />
+            <GalleryGrid items={eventGallery.map((img) => ({ ...img, category: 'Events', caption: img.alt }))} columns="columns-2 lg:columns-3" gap="gap-3 md:gap-5" />
           </div>
         </div>
       </section>
 
       {/* Enquiry */}
-      <section id="event-enquiry" className="section scroll-mt-20 bg-forest text-ivory">
+      <section id="event-enquiry" className="section scroll-mt-20 bg-accent text-charcoal">
         <div className="container-luxe grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading
               eyebrow="Event enquiry"
               title="Let’s start planning"
-              tone="light"
+              tone="accent"
               size="sm"
               intro="Tell us the occasion, a preferred date and how many guests you’re expecting. Our events team will be in touch."
             />

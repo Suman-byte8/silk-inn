@@ -3,32 +3,148 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Silk Inn | Farmstay &amp; Resort</title>
+    <title>Hotel Silk Inn Malda | Rooms, Restaurant, Rooftop Bar &amp; Banquet Hall</title>
     <meta
       name="description"
-      content="Silk Inn is a farmstay and resort retreat of garden stays, open skies, farm-to-table dining and unhurried hospitality, made for families, couples and celebrations."
+      content="Hotel Silk Inn in Sunny Park, Malda: AC rooms &amp; suites, free breakfast, Indian &amp; Chinese restaurant, rooftop bar and banquet hall for events."
     />
-    <meta name="theme-color" content="#183d32" />
+    <meta name="theme-color" content="#ed8d35" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Open Graph defaults (updated per page at runtime) -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Silk Inn" />
-    <meta property="og:title" content="Silk Inn | Farmstay &amp; Resort" />
+    <meta property="og:site_name" content="Hotel Silk Inn" />
+    <meta property="og:title" content="Hotel Silk Inn Malda | Rooms, Restaurant, Rooftop Bar &amp; Banquet Hall" />
     <meta
       property="og:description"
-      content="Garden stays, open skies, farm-to-table dining and unhurried hospitality."
+      content="Hotel Silk Inn in Sunny Park, Malda: AC rooms &amp; suites, free breakfast, Indian &amp; Chinese restaurant, rooftop bar and banquet hall for events."
     />
     <meta property="og:url" content="https://hotelsilkinn.com/" />
     <meta property="og:image" content="https://hotelsilkinn.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Hotel Silk Inn, Malda: the building at dusk, the lobby, a twin room and the restaurant" />
+    <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://hotelsilkinn.com/og-image.jpg" />
+
+    <!-- Structured data (schema.org). No aggregateRating on purpose: self-served review stars are ignored for hotels. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Hotel",
+            "@id": "https://hotelsilkinn.com/#hotel",
+            "name": "Hotel Silk Inn",
+            "alternateName": "Silk Inn",
+            "description": "Hotel Silk Inn in Sunny Park, Malda: AC rooms & suites, free breakfast, Indian & Chinese restaurant, rooftop bar and banquet hall for events.",
+            "url": "https://hotelsilkinn.com/",
+            "telephone": "+91-9332008620",
+            "email": "info@hotelsilkinn.com",
+            "image": "https://hotelsilkinn.com/og-image.jpg",
+            "logo": "https://hotelsilkinn.com/apple-touch-icon.png",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Shimultala, Sunny Park",
+              "addressLocality": "Malda",
+              "addressRegion": "West Bengal",
+              "postalCode": "732101",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 25.00473179458169,
+              "longitude": 88.12922597525304
+            },
+            "checkinTime": "10:00",
+            "checkoutTime": "09:00",
+            "foundingDate": "2021",
+            "priceRange": "₹₹",
+            "sameAs": [
+              "https://www.instagram.com/hotel.silkinn",
+              "https://www.facebook.com/hotelsilkinn"
+            ],
+            "amenityFeature": [
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Free breakfast",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Free Wi-Fi",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Air conditioning",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Parking",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Room service",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Restaurant",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Bar",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "24-hour front desk",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Laundry service",
+                "value": true
+              }
+            ]
+          },
+          {
+            "@type": "Restaurant",
+            "@id": "https://hotelsilkinn.com/#restaurant",
+            "name": "The Restaurant at Silk Inn",
+            "url": "https://hotelsilkinn.com/dining",
+            "openingHours": "Mo-Su 11:00-23:00",
+            "telephone": "+91-9332008620",
+            "image": "https://hotelsilkinn.com/og-image.jpg",
+            "servesCuisine": [
+              "Indian",
+              "Chinese",
+              "North Indian"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Shimultala, Sunny Park",
+              "addressLocality": "Malda",
+              "addressRegion": "West Bengal",
+              "postalCode": "732101",
+              "addressCountry": "IN"
+            },
+            "containedInPlace": {
+              "@id": "https://hotelsilkinn.com/#hotel"
+            }
+          }
+        ]
+      }
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
