@@ -2,11 +2,11 @@
 
 /* ── Design tokens ─────────────────────────────────────────────────────── */
 @theme {
-  /* Brand orange. Light text fails contrast on it, so orange surfaces use charcoal text. */
-  --color-accent: #ed8d35;
-  --color-accent-deep: #d4741f;
-  /* Darker orange for text and links on light backgrounds (AA on ivory). */
-  --color-accent-ink: #b4591a;
+  /* Brand champagne gold, used for buttons and accent sections. Pair it with charcoal text. */
+  --color-accent: #d4c09a;
+  --color-accent-deep: #c3ab7e;
+  /* Darker gold for text and links on light backgrounds (AA on ivory). */
+  --color-accent-ink: #7a6438;
   /* Deep warm brown for dark sections, footer and image overlays. */
   --color-espresso: #2b1b10;
   --color-ivory: #f7f4ec;
@@ -191,20 +191,15 @@
     background: var(--color-accent-deep);
   }
 
-  .btn-gold {
-    background: var(--color-gold);
-    color: var(--color-espresso);
-  }
-  .btn-gold:hover {
-    background: var(--color-gold-light);
-  }
-
+  /* gold and light are kept as aliases of primary so every solid button shares the accent colour. */
+  .btn-gold,
   .btn-light {
-    background: var(--color-ivory);
+    background: var(--color-accent);
     color: var(--color-charcoal);
   }
+  .btn-gold:hover,
   .btn-light:hover {
-    background: #fff;
+    background: var(--color-accent-deep);
   }
 
   .btn-glass {
@@ -215,9 +210,9 @@
     -webkit-backdrop-filter: blur(8px);
   }
   .btn-glass:hover {
-    background: var(--color-ivory);
+    background: var(--color-accent);
     color: var(--color-charcoal);
-    border-color: var(--color-ivory);
+    border-color: var(--color-accent);
   }
 
   .btn-outline {
