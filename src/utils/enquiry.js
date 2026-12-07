@@ -102,15 +102,16 @@ export function buildEnquiryMessage(values) {
 
 /** Which delivery channels are available, in order of preference. */
 export function availableChannels() {
-  const { method, endpoint } = siteConfig.enquiry
+  const { method, endpoint, allowEmail } = siteConfig.enquiry
   if (method === 'endpoint' && endpoint) return ['endpoint']
+  const emailOk = hasEmail && allowEmail
   const channels = []
   if (method === 'email') {
-    if (hasEmail) channels.push('email')
+    if (emailOk) channels.push('email')
     if (hasWhatsApp) channels.push('whatsapp')
   } else {
     if (hasWhatsApp) channels.push('whatsapp')
-    if (hasEmail) channels.push('email')
+    if (emailOk) channels.push('email')
   }
   return channels
 }

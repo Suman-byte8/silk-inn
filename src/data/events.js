@@ -1,44 +1,47 @@
 import { images } from './images'
 
-/** Event types. TODO(client): confirm which event types are hosted. */
+/** Event types hosted at Silk Inn (shown on /events and as chips on the home page). */
 export const eventTypes = [
   {
     slug: 'weddings',
-    title: 'Weddings',
-    text: 'Garden ceremonies, flower-lined aisles and receptions that carry on under the stars.',
+    title: 'Weddings & Receptions',
+    text: 'Receptions in the banquet hall, with festive lighting and in-house catering.',
     image: images.frontLightsTall,
   },
   {
     slug: 'birthdays',
     title: 'Birthdays',
-    text: 'Milestone birthdays and children’s parties with space to play and food everyone loves.',
+    text: 'Balloon décor, a cake table and a buffet everyone enjoys.',
     image: images.birthdayArch,
   },
   {
     slug: 'anniversaries',
     title: 'Anniversaries',
-    text: 'An intimate dinner for two or a celebration with everyone who matters.',
-    image: images.weddingHands,
+    text: 'A quiet dinner for two or a celebration with family and friends.',
+    image: images.restaurantCanopy,
   },
   {
     slug: 'corporate',
-    title: 'Corporate Events',
-    text: 'Offsites, team retreats and meetings away from the city, with fresh air between sessions.',
+    title: 'Corporate Meets & Conferences',
+    text: 'Banquet hall seating for meetings, presentations and conferences.',
     image: images.corporateMeet,
   },
   {
     slug: 'private-parties',
     title: 'Private Parties',
-    text: 'Poolside evenings, festive gatherings and parties planned around your guest list.',
+    text: 'Parties at the rooftop bar or in the banquet hall, planned around your guest list.',
     image: images.barUmbrellas,
   },
   {
     slug: 'family',
-    title: 'Family Gatherings',
-    text: 'Reunions, naming ceremonies and long family lunches at one shared table.',
+    title: 'Family Functions',
+    text: 'Naming ceremonies, reunions and festival lunches.',
     image: images.birthdayBalloons,
   },
 ]
+
+/** Seasonal specials the hotel has run. */
+export const festivalSpecials = ['Durga Puja', 'Jamai Sasthi special menu', 'Eid special menu']
 
 export const eventGallery = [
   images.banquetHallWide,

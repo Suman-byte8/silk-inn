@@ -13,11 +13,11 @@ function setMeta(attr, key, content) {
   el.setAttribute('content', content)
 }
 
-/** Per-page title, description and Open Graph tags. */
+/** Per-page title, description and Open Graph tags. Pages pass their full title; the home page uses brand.seoTitle. */
 export function useDocumentMeta({ title, description, image } = {}) {
   useEffect(() => {
-    const { name, tagline, description: fallback, siteUrl } = siteConfig.brand
-    const fullTitle = title ? `${title} | ${name}` : `${name} | ${tagline}`
+    const { name, seoTitle, description: fallback, siteUrl } = siteConfig.brand
+    const fullTitle = title || seoTitle
     const desc = description || fallback
     const url = siteUrl ? `${siteUrl.replace(/\/$/, '')}${window.location.pathname}` : window.location.href
 
@@ -27,7 +27,7 @@ export function useDocumentMeta({ title, description, image } = {}) {
     setMeta('property', 'og:description', desc)
     setMeta('property', 'og:url', url)
     setMeta('property', 'og:site_name', name)
-    if (image) setMeta('property', 'og:image', new URL(imageUrl(image, 1200, 630), window.location.origin).href)
+    if (image) setMeta('property', 'og:image', new URL(imageUrl(image, 1200), window.location.origin).href)
     setMeta('name', 'twitter:card', 'summary_large_image')
   }, [title, description, image])
 }

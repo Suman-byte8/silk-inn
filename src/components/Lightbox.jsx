@@ -61,7 +61,7 @@ export default function Lightbox({ items, index, onChange, onClose }) {
           role="dialog"
           aria-modal="true"
           aria-label="Image viewer"
-          className="fixed inset-0 z-[60] flex flex-col bg-forest-deep/[0.97] text-ivory"
+          className="fixed inset-0 z-[60] flex flex-col bg-espresso/[0.97] text-ivory"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -77,7 +77,7 @@ export default function Lightbox({ items, index, onChange, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close image viewer"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-ivory/20 transition-colors duration-500 hover:bg-ivory hover:text-forest"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-ivory/20 transition-colors duration-500 hover:bg-ivory hover:text-accent-ink"
             >
               <X size={20} strokeWidth={1.5} />
             </button>
@@ -113,7 +113,7 @@ export default function Lightbox({ items, index, onChange, onClose }) {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-forest-deep/40 backdrop-blur transition-colors duration-500 hover:bg-ivory hover:text-forest sm:flex md:left-8"
+              className="absolute left-3 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-espresso/40 backdrop-blur transition-colors duration-500 hover:bg-ivory hover:text-accent-ink sm:flex md:left-8"
             >
               <ChevronLeft size={22} strokeWidth={1.4} />
             </button>
@@ -121,7 +121,7 @@ export default function Lightbox({ items, index, onChange, onClose }) {
               type="button"
               onClick={() => go(1)}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-forest-deep/40 backdrop-blur transition-colors duration-500 hover:bg-ivory hover:text-forest sm:flex md:right-8"
+              className="absolute right-3 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-espresso/40 backdrop-blur transition-colors duration-500 hover:bg-ivory hover:text-accent-ink sm:flex md:right-8"
             >
               <ChevronRight size={22} strokeWidth={1.4} />
             </button>

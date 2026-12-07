@@ -3,6 +3,7 @@ import PageTransition from '../components/PageTransition'
 import Hero from '../components/Hero'
 import EnquiryForm from '../components/EnquiryForm'
 import Img from '../components/Img'
+import StayFacts from '../components/StayFacts'
 import { Reveal } from '../components/Motion'
 import { WhatsAppIcon } from '../components/SocialIcons'
 import { siteConfig } from '../config/siteConfig'
@@ -19,7 +20,11 @@ export default function Enquiry() {
   const { contact, brand } = siteConfig
 
   return (
-    <PageTransition title="Booking Enquiry" description={`Send a booking or event enquiry to ${brand.name}.`} image={images.frontEntrance}>
+    <PageTransition
+      title="Booking Enquiry | Hotel Silk Inn, Malda"
+      description={`Send a room booking, event or dining enquiry to ${brand.name} in Sunny Park, Malda.`}
+      image={images.frontEntrance}
+    >
       <Hero
         image={images.frontEntrance}
         size="medium"
@@ -33,7 +38,7 @@ export default function Enquiry() {
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[3px]">
-                <Img image={images.roomTimber} ratio={0.75} sizes="(min-width: 1024px) 30vw, 100vw" maxWidth={1080} className="h-full w-full object-cover" />
+                <Img image={images.frontFacadeNight} ratio={0.75} sizes="(min-width: 1024px) 30vw, 100vw" maxWidth={1080} className="h-full w-full object-cover" />
               </Reveal>
 
               <Reveal delay={0.1}>
@@ -51,26 +56,30 @@ export default function Enquiry() {
                 </ol>
               </Reveal>
 
+              <Reveal delay={0.12} className="mt-10">
+                <StayFacts showNearby headingAs="h2" />
+              </Reveal>
+
               <Reveal delay={0.15} className="mt-10 border-t border-charcoal/10 pt-8">
                 <h2 className="eyebrow text-gold-deep">Prefer to talk?</h2>
                 <ul className="mt-5 space-y-3 text-sm">
                   {telHref && (
                     <li>
-                      <a href={telHref} className="flex items-center gap-3 hover:text-forest">
+                      <a href={telHref} className="flex items-center gap-3 hover:text-accent-ink">
                         <Phone size={16} strokeWidth={1.5} className="text-gold-deep" aria-hidden="true" /> {contact.phone}
                       </a>
                     </li>
                   )}
                   {whatsappHref() && (
                     <li>
-                      <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-forest">
+                      <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-accent-ink">
                         <WhatsAppIcon size={16} className="text-gold-deep" /> Chat on WhatsApp
                       </a>
                     </li>
                   )}
                   {mailtoHref() && (
                     <li>
-                      <a href={mailtoHref()} className="flex items-center gap-3 break-all hover:text-forest">
+                      <a href={mailtoHref()} className="flex items-center gap-3 break-all hover:text-accent-ink">
                         <Mail size={16} strokeWidth={1.5} className="text-gold-deep" aria-hidden="true" /> {contact.email}
                       </a>
                     </li>

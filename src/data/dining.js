@@ -1,26 +1,37 @@
 import { images } from './images'
 
 /**
- * Dining content. TODO(client): confirm cuisine styles.
- * Opening hours live in siteConfig.dining so they are easy to update.
+ * Dining content. Opening hours, the restaurant name and bar details live in
+ * siteConfig.dining so they are easy to update.
  */
 export const cuisinePillars = [
   {
-    title: 'From the garden',
-    text: 'Herbs, greens and seasonal vegetables picked close to the kitchen, cooked simply so the flavours lead.',
-    image: images.kebabPlatter,
-  },
-  {
-    title: 'Regional flavours',
-    text: 'Home-style recipes from the region alongside familiar favourites, cooked fresh and served generously.',
+    title: 'North Indian favourites',
+    text: 'Butter chicken, paneer tikka and tandoori platters, cooked fresh and served generously.',
     image: images.tandooriPlatter,
   },
   {
-    title: 'Slow breakfasts',
-    text: 'Unhurried mornings with fresh bread, fruit, eggs any way and good coffee, on the terrace or your veranda.',
-    image: images.brunchSpread,
+    title: 'Chinese & Indo-Chinese',
+    text: 'Steamed momos, bao buns, crispy chilli starters and stir-fries.',
+    image: images.momos,
+  },
+  {
+    title: 'Breakfast buffet',
+    text: 'A free breakfast buffet for in-house guests, served in the restaurant.',
+    image: images.restaurantWindow,
   },
 ]
+
+/** Rooftop bar highlights (from the bar photos and guest reviews). */
+export const barHighlights = [
+  'Views over Malda town',
+  'Colourful paper-umbrella canopy and lounge seating',
+  'Backlit bar counter and a painted mural',
+  'Big screen for match nights',
+  'Drinks and snacks in generous portions',
+]
+
+export const barGallery = [images.barCounter, images.barScreen, images.barGraffiti, images.barEntrance]
 
 export const foodGallery = [
   images.tandooriCloseUp,

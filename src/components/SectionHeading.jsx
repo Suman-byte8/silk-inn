@@ -2,7 +2,7 @@ import { Reveal } from './Motion'
 
 /**
  * Eyebrow + serif title + optional intro.
- * tone: 'dark' (on light backgrounds) | 'light' (on dark backgrounds)
+ * tone: 'dark' (on light backgrounds) | 'light' (on dark backgrounds) | 'accent' (on orange)
  */
 export default function SectionHeading({
   eyebrow,
@@ -16,8 +16,8 @@ export default function SectionHeading({
   children,
 }) {
   const centered = align === 'center'
-  const eyebrowColor = tone === 'light' ? 'text-gold-light' : 'text-gold-deep'
-  const introColor = tone === 'light' ? 'text-ivory/75' : 'text-stone'
+  const eyebrowColor = { light: 'text-gold-light', accent: 'text-charcoal/80' }[tone] ?? 'text-gold-deep'
+  const introColor = { light: 'text-ivory/75', accent: 'text-charcoal/80' }[tone] ?? 'text-stone'
   const sizeClass = { lg: 'display-lg', md: 'display-md', sm: 'display-sm' }[size]
 
   return (

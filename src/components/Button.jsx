@@ -7,6 +7,7 @@ const variants = {
   light: 'btn-light',
   glass: 'btn-glass',
   outline: 'btn-outline',
+  dark: 'btn-dark',
 }
 
 /** CTA that renders a router <Link> for `to`, or an <a> for `href` (external links open in a new tab). */

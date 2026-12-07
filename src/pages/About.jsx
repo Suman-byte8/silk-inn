@@ -9,42 +9,42 @@ import { ParallaxImage, Reveal, RevealLines, Stagger, StaggerItem } from '../com
 import { siteConfig } from '../config/siteConfig'
 import { images } from '../data/images'
 
-// TODO(client): story and philosophy copy is a draft. Replace with the owners' own words.
 const principles = [
   {
-    title: 'Let the land lead',
-    text: 'We follow the seasons in the garden, in the kitchen and in the rhythm of each day. What grows here shapes how we live here.',
+    title: 'Guests first',
+    text: 'Every stay starts with listening: what you need, when you need it, and how we can make your visit easier.',
   },
   {
-    title: 'Care, not ceremony',
-    text: 'Hospitality should feel like being welcomed into a home: attentive and personal, never stiff.',
+    title: 'Food done properly',
+    text: 'Generous, well-cooked Indian and Chinese food, from the breakfast buffet to dinner and the rooftop bar.',
   },
   {
-    title: 'Leave it better',
-    text: 'We look after the land and the community around us, so that the place stays as beautiful as it is today.',
+    title: 'Always listening',
+    text: 'We read and reply to every review, and use what guests tell us to keep getting better.',
   },
 ]
 
 const spaces = [
-  { title: 'Stays', text: 'Villas, cottages and suites set among the gardens.', to: '/enquiry', image: images.roomTimber },
-  { title: 'Kitchen & Dining', text: 'Seasonal, garden-led food served indoors and out.', to: '/dining', image: images.restaurantBanquette },
-  { title: 'Pool & Gardens', text: 'Water, shade and lawns for slow afternoons.', to: '/gallery', image: images.gardenPool },
-  { title: 'Event Spaces', text: 'Lawns, decks and halls for every kind of celebration.', to: '/events', image: images.banquetHallLong },
+  // TODO-SILKINN: use a room photo here once available (the reception desk stands in for now).
+  { title: 'Rooms & Suites', text: 'Air-conditioned rooms and suites, some with balconies.', to: '/rooms', image: images.receptionDesk },
+  { title: 'Restaurant', text: 'Indian and Chinese food, served all day on the ground floor.', to: '/dining', image: images.restaurantBanquette },
+  { title: 'Rooftop Bar', text: 'Drinks and snacks with views over the town.', to: '/dining', image: images.barSunset },
+  { title: 'Banquet Hall', text: 'Weddings, birthdays, corporate meets and family functions.', to: '/events', image: images.banquetHallLong },
 ]
 
 export default function About() {
   const { brand } = siteConfig
   return (
     <PageTransition
-      title="About Us"
-      description={`The story, philosophy and setting of ${brand.name}, a farmstay retreat rooted in nature and warm hospitality.`}
+      title="About Hotel Silk Inn, Malda"
+      description={`${brand.name} is a city hotel in Sunny Park, Malda, built around comfortable stays, good food and warm, personal service.`}
       image={images.barLounge}
     >
       <Hero
         image={images.barLounge}
         eyebrow="Our Story"
-        title={['A home in the countryside,', 'open to guests.']}
-        subtitle="Gardens, fields and good company: the simple things, done with care."
+        title={['A city hotel', 'with a homely welcome.']}
+        subtitle="Comfortable rooms, good food and personal service in Sunny Park, Malda."
       />
 
       {/* Story */}
@@ -54,28 +54,28 @@ export default function About() {
             <Reveal className="eyebrow flex items-center gap-4 text-gold-deep" y={14}>
               <span className="h-px w-10 bg-current" aria-hidden="true" /> Our story
             </Reveal>
-            <RevealLines as="h2" inView lines={['Born from a love', 'of slow living']} className="display-md mt-6" />
+            <RevealLines as="h2" inView lines={['Built around', 'our guests']} className="display-md mt-6" />
           </div>
+          {/* TODO-SILKINN: owner story. Do not add names until confirmed. */}
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal>
               <p className="font-serif text-[1.65rem] leading-snug text-charcoal md:text-[2rem]">
-                <span className="float-left mr-3 mt-1 font-serif text-[5.2rem] leading-[0.8] text-gold">{brand.name.charAt(0)}</span>
-                {brand.name.slice(1)} was imagined as a place to slow down: a countryside home where guests could trade traffic for
-                birdsong and schedules for long, unhurried days.
+                <span className="float-left mr-3 mt-1 font-serif text-[5.2rem] leading-[0.8] text-gold">{brand.shortName.charAt(0)}</span>
+                {brand.shortName.slice(1)} opened in {brand.established} as a hotel for people visiting Malda who want a comfortable
+                room, a good meal and a team that looks after them.
               </p>
             </Reveal>
             <div className="mt-10 grid gap-8 text-stone md:grid-cols-2">
               <Reveal delay={0.1}>
                 <p className="leading-relaxed">
-                  Everything here grows from that idea. The stays are tucked into the gardens rather than built over them. The
-                  kitchen cooks with what the season gives. And the team looks after guests the way you’d look after friends visiting
-                  your home.
+                  Business travellers, families, couples and leisure guests all stay with us. Rooms and suites, an all-day restaurant,
+                  a rooftop bar with views over the town and a banquet hall for celebrations sit under one roof in Sunny Park.
                 </p>
               </Reveal>
               <Reveal delay={0.18}>
                 <p className="leading-relaxed">
-                  Whether you come for a quiet weekend, a family holiday or a celebration you’ll remember for years, we hope you
-                  leave rested, well fed and already planning your return.
+                  Guests often mention the staff, the food and the homely atmosphere in their reviews. Keeping it that way is what we
+                  work at every day.
                 </p>
               </Reveal>
             </div>
@@ -107,8 +107,8 @@ export default function About() {
         <div className="container-luxe">
           <SectionHeading
             eyebrow="The Property"
-            title="Everything within a garden’s walk"
-            intro="A small, considered property designed around gardens, water and shared tables."
+            title="Everything under one roof"
+            intro="Rooms, a restaurant, a rooftop bar and a banquet hall at one central Malda address."
           />
           <Stagger className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.1}>
             {spaces.map((s) => (
@@ -144,10 +144,10 @@ export default function About() {
 
       <CTASection
         eyebrow="Come and stay"
-        title={['Find the stay', 'that suits you.']}
-        text="Villas with private pools, garden cottages and family suites, all with the garden at the door."
+        title={['Find the room', 'that suits you.']}
+        text="Air-conditioned rooms and suites in Sunny Park, with free breakfast and free Wi-Fi."
         image={images.frontFestive}
-        primary={{ label: 'Make an Enquiry', to: '/enquiry' }}
+        primary={{ label: 'Explore Rooms', to: '/rooms' }}
       />
     </PageTransition>
   )

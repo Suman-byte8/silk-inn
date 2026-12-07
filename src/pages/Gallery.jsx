@@ -14,7 +14,11 @@ export default function Gallery() {
   const items = category === 'All' ? galleryItems : galleryItems.filter((i) => i.category === category)
 
   return (
-    <PageTransition title="Gallery" description="Photographs of the hotel, restaurant, rooftop bar, food and events." image={images.barUmbrellas}>
+    <PageTransition
+      title="Photo Gallery | Hotel Silk Inn, Malda"
+      description="Photos of Hotel Silk Inn in Sunny Park, Malda: the hotel, restaurant, rooftop bar, food and events."
+      image={images.barUmbrellas}
+    >
       <Hero image={images.barUmbrellas} size="medium" eyebrow="Gallery" title="Moments at Silk Inn" subtitle="Our spaces, our kitchen and the celebrations we’ve hosted." />
 
       <section className="section-tight">
@@ -32,11 +36,11 @@ export default function Gallery() {
                       aria-selected={category === c}
                       onClick={() => setCategory(c)}
                       className={`relative rounded-full px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-500 ${
-                        category === c ? 'text-ivory' : 'text-charcoal/65 hover:text-charcoal'
+                        category === c ? 'text-charcoal' : 'text-charcoal/65 hover:text-charcoal'
                       }`}
                     >
                       {category === c && (
-                        <motion.span layoutId="gallery-filter" className="absolute inset-0 -z-10 rounded-full bg-forest" transition={{ duration: 0.6, ease: EASE }} />
+                        <motion.span layoutId="gallery-filter" className="absolute inset-0 -z-10 rounded-full bg-accent" transition={{ duration: 0.6, ease: EASE }} />
                       )}
                       <span className="relative">
                         {c} <span className="opacity-50">{count}</span>
@@ -58,7 +62,7 @@ export default function Gallery() {
       <CTASection
         eyebrow="See it for yourself"
         title={['Photos only tell', 'half the story.']}
-        text="Come and spend a few days with us. The light, the food and the quiet are even better in person."
+        text="Stay a night, share a meal or celebrate with us in Malda. It’s all better in person."
         image={images.restaurantPartition}
       />
     </PageTransition>

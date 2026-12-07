@@ -191,10 +191,10 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: EASE }}
-        className={`rounded-[3px] border border-forest/15 bg-ivory p-8 md:p-12 ${className}`}
+        className={`rounded-[3px] border border-accent/15 bg-ivory p-8 md:p-12 ${className}`}
         role="status"
       >
-        <CircleCheck size={36} strokeWidth={1.2} className="text-olive" />
+        <CircleCheck size={36} strokeWidth={1.2} className="text-accent-ink" />
         {viaApp ? (
           <>
             <h3 className="mt-6 font-serif text-3xl md:text-4xl">Your enquiry is ready to send</h3>
@@ -212,7 +212,7 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
                 {status.channel === 'whatsapp' ? <WhatsAppIcon size={16} /> : <Mail size={16} strokeWidth={1.5} />}
                 <span>{status.channel === 'whatsapp' ? 'Open WhatsApp again' : 'Open email again'}</span>
               </a>
-              <button type="button" onClick={() => setStatus({ state: 'idle' })} className="link-arrow text-forest">
+              <button type="button" onClick={() => setStatus({ state: 'idle' })} className="link-arrow text-accent-ink">
                 Edit enquiry
               </button>
             </div>
@@ -223,7 +223,7 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
             <p className="mt-4 max-w-lg text-stone">
               Your enquiry has been sent. {siteConfig.contact.responseNote}
             </p>
-            <button type="button" onClick={reset} className="link-arrow mt-8 text-forest">
+            <button type="button" onClick={reset} className="link-arrow mt-8 text-accent-ink">
               Send another enquiry
             </button>
           </>
@@ -399,7 +399,7 @@ export default function EnquiryForm({ variant = 'contact', defaults = {}, fields
           </button>
         )}
         {telHref && (
-          <a href={telHref} className="flex items-center gap-2 text-sm text-stone transition-colors hover:text-forest sm:ml-2">
+          <a href={telHref} className="flex items-center gap-2 text-sm text-stone transition-colors hover:text-accent-ink sm:ml-2">
             <Phone size={15} strokeWidth={1.5} aria-hidden="true" /> or call {siteConfig.contact.phone}
           </a>
         )}

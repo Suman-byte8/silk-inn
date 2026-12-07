@@ -1,6 +1,6 @@
-# Silk Inn — Farmstay & Resort website
+# Hotel Silk Inn, Malda — website
 
-A multi-page resort website built with React 19, Vite, Tailwind CSS v4, Framer Motion, React Router and Lucide icons.
+The website for Hotel Silk Inn (hotelsilkinn.com), a city hotel in Sunny Park, Malda, with rooms, a restaurant, a rooftop bar and a banquet hall. Built with React 19, Vite, Tailwind CSS v4, Framer Motion, React Router and Lucide icons.
 
 ## Run locally
 
@@ -16,17 +16,18 @@ npm run lint      # oxlint
 
 | What | File |
 | --- | --- |
-| Business details: name, phone, WhatsApp, email, address, map, social links, enquiry delivery, dining hours, event capacity, testimonials | `src/config/siteConfig.js` |
-| All photography (temporary Unsplash images, swap for real photos) | `src/data/images.js` |
-| Dining / events / gallery content | `src/data/*.js` |
+| Business details: name, phone, WhatsApp, email, address, map, nearby places, check-in/out, social links, enquiry delivery, dining hours, event capacity, Google rating and reviews | `src/config/siteConfig.js` |
+| All photography (real property photos) | `src/data/images.js` |
+| Rooms / dining / events / gallery content | `src/data/*.js` |
+| Structured data (schema.org JSON-LD), default title and share tags | `index.html` |
 | Navigation menus | `src/data/navigation.js` |
 | Colours, fonts, buttons, form styles | `src/index.css` (`@theme` tokens) |
 
-Values marked `// TODO` are placeholders. During `npm run dev`, a small notice in the bottom-left corner lists which placeholders are still unset. It never appears in production.
+Values marked `TODO-SILKINN` still need confirming by the hotel. Values marked `// TODO` are placeholders. During `npm run dev`, a small notice in the bottom-left corner lists which placeholders are still unset. It never appears in production.
 
 ### Using real photos
 
-Put files in `public/images/` and change an entry in `src/data/images.js` from `u('<unsplash-id>', 'alt')` to `{ src: '/images/pool.jpg', alt: 'Describe the photo' }`.
+Export each photo as WebP at 640 / 1280 / 1920 px wide into `src/assets/optimized/<folder>/`, named `<folder>-NN-<width>.webp`, then add it to `src/data/images.js` with `photo('<folder>-NN', 'Alt text')`. A single file in `public/images/` also works: `{ src: '/images/room.jpg', alt: 'Describe the photo' }`.
 
 ### Enquiry delivery
 
@@ -38,7 +39,7 @@ Put files in `public/images/` and change an entry in `src/data/images.js` from `
 
 ## Routes
 
-`/`, `/about`, `/dining`, `/events`, `/gallery`, `/contact`, `/enquiry`, `/privacy`, and a 404 page.
+`/`, `/about`, `/rooms`, `/dining`, `/events`, `/gallery`, `/contact`, `/enquiry`, `/privacy`, and a 404 page.
 
 ## Deployment
 

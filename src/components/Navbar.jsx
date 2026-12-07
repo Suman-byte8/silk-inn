@@ -18,7 +18,7 @@ function MobileMenu({ onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="fixed inset-0 z-40 bg-forest-deep text-ivory xl:hidden"
+      className="fixed inset-0 z-40 bg-espresso text-ivory xl:hidden"
       initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
       animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       exit={{ clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.6, ease: EASE, delay: 0.1 } }}

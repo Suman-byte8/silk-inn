@@ -12,7 +12,7 @@ import { addressLines, directionsUrl, mapEmbedUrl, telHref, whatsappHref } from 
 export default function MapSection({
   eyebrow = 'Location',
   title = 'Finding your way to us',
-  intro = 'Close enough for a weekend escape, far enough for the city to fall quiet.',
+  intro = 'In Sunny Park, in the centre of Malda town, a short walk from Ghorapir Bazar.',
   className = 'bg-sand-light',
 }) {
   const { brand, location } = siteConfig
@@ -71,7 +71,7 @@ export default function MapSection({
 
         <Reveal delay={0.1} className="lg:col-span-7">
           {mapEmbedUrl ? (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-sand shadow-[0_40px_80px_-50px_rgba(15,41,33,0.5)] lg:aspect-auto lg:h-full lg:min-h-[520px]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-sand shadow-[0_40px_80px_-50px_rgba(43,27,16,0.5)] lg:aspect-auto lg:h-full lg:min-h-[520px]">
               <iframe
                 title={`Map showing the location of ${brand.name}`}
                 src={mapEmbedUrl}
@@ -85,7 +85,7 @@ export default function MapSection({
             // Shown until a map location is configured in siteConfig.location.
             <div className="relative flex min-h-[26rem] items-end overflow-hidden rounded-[3px] text-ivory sm:aspect-[4/3] sm:min-h-0 lg:aspect-auto lg:h-full lg:min-h-[520px]">
               <Img image={images.frontLightsWide} sizes="(min-width: 1024px) 55vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/30 to-transparent" />
               <div className="relative p-8 md:p-12">
                 <p className="eyebrow text-gold-light">Directions</p>
                 <p className="mt-3 max-w-md font-serif text-3xl leading-tight md:text-4xl">

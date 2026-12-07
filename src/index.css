@@ -2,9 +2,13 @@
 
 /* ── Design tokens ─────────────────────────────────────────────────────── */
 @theme {
-  --color-forest: #183d32;
-  --color-forest-deep: #0f2921;
-  --color-olive: #536449;
+  /* Brand orange. Light text fails contrast on it, so orange surfaces use charcoal text. */
+  --color-accent: #ed8d35;
+  --color-accent-deep: #d4741f;
+  /* Darker orange for text and links on light backgrounds (AA on ivory). */
+  --color-accent-ink: #b4591a;
+  /* Deep warm brown for dark sections, footer and image overlays. */
+  --color-espresso: #2b1b10;
   --color-ivory: #f7f4ec;
   --color-sand: #e8dfcf;
   --color-sand-light: #f0eadf;
@@ -61,8 +65,8 @@
   }
 
   ::selection {
-    background: var(--color-forest);
-    color: var(--color-ivory);
+    background: var(--color-accent);
+    color: var(--color-charcoal);
   }
 
   :focus-visible {
@@ -120,6 +124,12 @@
     line-height: 0.94;
     letter-spacing: -0.02em;
   }
+  /* Home hero: capped by viewport height too, so the headline never runs under the navbar on short screens. */
+  .display-hero {
+    font-size: clamp(2.9rem, min(7.2vw, 11.5svh), 7.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+  }
   .display-lg {
     font-size: clamp(2.6rem, 6vw, 5.5rem);
     line-height: 0.98;
@@ -174,16 +184,16 @@
   }
 
   .btn-primary {
-    background: var(--color-forest);
-    color: var(--color-ivory);
+    background: var(--color-accent);
+    color: var(--color-charcoal);
   }
   .btn-primary:hover {
-    background: var(--color-forest-deep);
+    background: var(--color-accent-deep);
   }
 
   .btn-gold {
     background: var(--color-gold);
-    color: var(--color-forest-deep);
+    color: var(--color-espresso);
   }
   .btn-gold:hover {
     background: var(--color-gold-light);
@@ -191,7 +201,7 @@
 
   .btn-light {
     background: var(--color-ivory);
-    color: var(--color-forest);
+    color: var(--color-charcoal);
   }
   .btn-light:hover {
     background: #fff;
@@ -206,7 +216,7 @@
   }
   .btn-glass:hover {
     background: var(--color-ivory);
-    color: var(--color-forest);
+    color: var(--color-charcoal);
     border-color: var(--color-ivory);
   }
 
@@ -215,9 +225,18 @@
     color: var(--color-charcoal);
   }
   .btn-outline:hover {
-    background: var(--color-forest);
-    border-color: var(--color-forest);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-charcoal);
+  }
+
+  /* For use on orange (accent) surfaces */
+  .btn-dark {
+    background: var(--color-charcoal);
     color: var(--color-ivory);
+  }
+  .btn-dark:hover {
+    background: var(--color-espresso);
   }
 
   /* Text link with an animated underline */
@@ -289,7 +308,7 @@
   }
   .field:focus {
     outline: none;
-    border-bottom-color: var(--color-forest);
+    border-bottom-color: var(--color-accent);
   }
   .field[aria-invalid='true'] {
     border-bottom-color: #a8432f;

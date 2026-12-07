@@ -18,9 +18,9 @@ export default function CTASection({
 
   return (
     <section className="relative isolate flex min-h-[78svh] items-center overflow-hidden text-ivory">
-      <ParallaxImage image={image} alt="" className="absolute! inset-0 -z-20" strength={9} />
-      <div className="absolute inset-0 -z-10 bg-forest-deep/55" aria-hidden="true" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep/70 via-transparent to-forest-deep/30" aria-hidden="true" />
+      <ParallaxImage image={image} className="absolute! inset-0 -z-20" strength={9} />
+      <div className="absolute inset-0 -z-10 bg-espresso/55" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-espresso/70 via-transparent to-espresso/30" aria-hidden="true" />
 
       <div className="container-luxe py-28 text-center">
         <Reveal className="eyebrow flex items-center justify-center gap-4 text-gold-light" y={14}>

@@ -4,6 +4,7 @@ import Hero from '../components/Hero'
 import SectionHeading from '../components/SectionHeading'
 import EnquiryForm from '../components/EnquiryForm'
 import MapSection from '../components/MapSection'
+import StayFacts from '../components/StayFacts'
 import { Reveal, Stagger, StaggerItem } from '../components/Motion'
 import { WhatsAppIcon } from '../components/SocialIcons'
 import { socialIconMap } from '../components/socialIconMap'
@@ -28,7 +29,11 @@ export default function Contact() {
   ].filter(Boolean)
 
   return (
-    <PageTransition title="Contact" description={`Contact ${brand.name} by phone, WhatsApp or email, find directions, or send an enquiry.`} image={images.receptionDesk}>
+    <PageTransition
+      title="Contact & Directions | Hotel Silk Inn, Malda"
+      description={`Contact ${brand.name} in Sunny Park, Malda by phone, WhatsApp or email, get directions, or send an enquiry.`}
+      image={images.receptionDesk}
+    >
       <Hero image={images.receptionDesk} size="medium" eyebrow="Contact" title="We’d love to hear from you" subtitle={contact.responseNote} />
 
       <section className="section-tight">
@@ -71,6 +76,9 @@ export default function Contact() {
               size="sm"
               intro="Stays, events, dining or simply a question. Fill in the form and we’ll respond personally."
             />
+            <Reveal delay={0.15} className="mt-12">
+              <StayFacts />
+            </Reveal>
             {socialLinks.length > 0 && (
               <Reveal delay={0.2} className="mt-12">
                 <h3 className="eyebrow text-gold-deep">Follow along</h3>
@@ -84,7 +92,7 @@ export default function Contact() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={name}
-                          className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 transition-colors duration-500 hover:border-forest hover:bg-forest hover:text-ivory"
+                          className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 transition-colors duration-500 hover:border-accent hover:bg-accent hover:text-charcoal"
                         >
                           <Icon size={18} />
                         </a>

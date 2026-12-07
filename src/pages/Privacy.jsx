@@ -7,8 +7,11 @@ import { mailtoHref } from '../utils/contact'
 export default function Privacy() {
   const { brand, contact, legal } = siteConfig
   return (
-    <PageTransition title="Privacy Policy" description={`How ${brand.name} handles personal information shared through this website.`}>
-      <section className="bg-forest-deep pb-16 pt-40 text-ivory md:pb-20 md:pt-48">
+    <PageTransition
+      title="Privacy Policy | Hotel Silk Inn, Malda"
+      description={`How ${brand.name}, Malda handles personal information shared through this website.`}
+    >
+      <section className="bg-espresso pb-16 pt-40 text-ivory md:pb-20 md:pt-48">
         <div className="container-luxe">
           <p className="eyebrow text-gold-light">Legal</p>
           <h1 className="display-lg mt-6">Privacy Policy</h1>
@@ -37,7 +40,7 @@ export default function Privacy() {
             <div>
               <h2>Third-party services</h2>
               <p className="mt-4">
-                This website loads images, fonts and maps from third-party providers (including Google Maps and Google Fonts), and
+                This website loads fonts and maps from third-party providers (Google Fonts and Google Maps), and
                 enquiries sent via WhatsApp or email are subject to those services’ own privacy policies.
               </p>
             </div>
@@ -48,7 +51,7 @@ export default function Privacy() {
                 {mailtoHref() ? (
                   <>
                     {' '}by writing to{' '}
-                    <a href={mailtoHref('Privacy request')} className="text-forest underline">
+                    <a href={mailtoHref('Privacy request')} className="text-accent-ink underline">
                       {contact.email}
                     </a>
                   </>
@@ -57,7 +60,7 @@ export default function Privacy() {
               </p>
             </div>
             <p>
-              <Link to="/contact" className="link-arrow text-forest">
+              <Link to="/contact" className="link-arrow text-accent-ink">
                 Contact us
               </Link>
             </p>
