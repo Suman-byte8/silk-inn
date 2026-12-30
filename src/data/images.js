@@ -11,7 +11,8 @@
  * and use them on the Rooms page, the About property grid and the gallery.
  */
 
-const optimized = import.meta.glob('../assets/optimized/**/*.webp', { eager: true, import: 'default' })
+// Event banners are single files without a width suffix, imported directly by EventBanner.
+const optimized = import.meta.glob(['../assets/optimized/**/*.webp', '!../assets/optimized/banner/**'], { eager: true, import: 'default' })
 
 /** name ('bar-13') → [{ w, url }] sorted by width */
 const variantsByName = {}

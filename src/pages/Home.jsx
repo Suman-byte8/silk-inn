@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AirVent, ArrowRight, Coffee, ConciergeBell, HeartHandshake, MapPin, SquareParking, UtensilsCrossed, Wifi } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
+import EventBanner from '../components/EventBanner'
 import Hero from '../components/Hero'
 import ButtonLink from '../components/Button'
 import SectionHeading from '../components/SectionHeading'
@@ -258,6 +259,7 @@ export default function Home() {
   const { brand } = siteConfig
   return (
     <PageTransition description={brand.description} image={images.heroFacade}>
+      <EventBanner />
       <Hero
         size="full"
         image={images.heroFacade}
